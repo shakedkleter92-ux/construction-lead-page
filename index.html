@@ -54,7 +54,7 @@ a{color:var(--brand);text-underline-offset:3px}
 .tb.call{color:var(--brand)}
 .prog{width:100%;max-width:calc(680px + 2*max(4vw,16px));margin:0 auto;padding:6px max(4vw,16px) 0}
 .prog p{font-weight:600;font-size:.9375rem;color:var(--mut)}
-.segs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.segs{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:6px}
 .segs>*{all:unset;position:relative;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
 .segs button{cursor:pointer;height:4px;padding:18px 0;background-clip:content-box;margin-block:-18px}
 .segs button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
@@ -390,6 +390,54 @@ main::-webkit-scrollbar{display:none}
 .navrow{width:calc(var(--w) / var(--z,1))!important}
 .foot{transition:box-shadow .2s}
 .foot.more{box-shadow:0 -10px 14px -10px rgb(20 30 45/.28)}
+/* progress bar: steps ahead of you look empty, even if you visited them */
+.segs>button.ahead{background:var(--line)!important}
+/* header phone appears after the ZIP check */
+.tb.call[hidden]{display:none}
+.tb.call{animation:callIn .4s ease-out}
+@keyframes callIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+/* contact step: fields one per line, choices as one segmented control */
+.form6 .grp>.gh{font-size:.9375rem!important;margin:2px 0 5px!important}
+.choices.seg{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.choices.seg .ch{border:0!important;border-radius:0!important;box-shadow:none!important;min-height:calc(var(--row) - 3px)!important;height:calc(var(--row) - 3px)}
+.choices.seg .ch+.ch{border-left:1.5px solid var(--line)!important}
+.choices.seg .ch:has(input:checked){background:var(--brand)!important;color:#fff}
+.choices.seg .ch:has(input:checked) .ic2{color:#fff}
+.choices.seg .ch:has(input:focus-visible){outline-offset:-4px;outline-color:#fff}
+.bad .choices.seg,.choices.seg.bad{border-color:var(--err)}
+.tcpa{font-size:.75rem;line-height:1.4;color:var(--mut);text-align:center;margin:12px 2px 0;text-wrap:pretty}
+.tcpa b{font-weight:700;color:var(--ink)}
+.tcpa a{color:var(--mut);text-decoration:underline;text-underline-offset:2px}
+/* after sending */
+.okmark.sm{width:calc(var(--row) * .9)!important;height:calc(var(--row) * .9)!important;margin-bottom:12px!important}
+.thx .sub.one{margin-bottom:14px!important}
+.ba{position:relative;height:calc(var(--row) * 2.9);border-radius:14px;overflow:hidden;background:#e6e8eb;isolation:isolate}
+.ba-img{position:absolute;inset:0}
+.ba-img img,.ba-img .ba-art{width:100%;height:100%;object-fit:cover;display:block}
+.ba-before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-tag{position:absolute;top:10px;z-index:2;font-size:.8125rem;font-weight:700;padding:3px 10px;border-radius:999px;background:rgb(255 255 255/.92);color:var(--ink)}
+.ba-tag.l{left:10px}.ba-tag.r{right:10px}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:#fff;z-index:2;pointer-events:none;box-shadow:0 0 0 1px rgb(0 0 0/.08)}
+.ba-line i{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgb(0 0 0/.25)}
+.ba-line i::before{content:"\2039\2002\203A";position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--brand);font-size:16px;line-height:1}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3}
+.ba-range:focus-visible+*,.ba:has(.ba-range:focus-visible){outline:3px solid var(--brand);outline-offset:3px}
+.agent{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 0;font-weight:600;font-size:.9375rem;color:var(--ink);white-space:nowrap}
+.agent b{font-variant-numeric:tabular-nums;color:var(--ok)}
+.gdot{width:10px;height:10px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 0 rgb(31 157 85/.5);animation:pulseG 1.6s infinite;flex:none}
+@keyframes pulseG{0%{box-shadow:0 0 0 0 rgb(31 157 85/.55)}70%{box-shadow:0 0 0 9px rgb(31 157 85/0)}100%{box-shadow:0 0 0 0 rgb(31 157 85/0)}}
+.thx .btn.sec.small{margin-top:12px}
+.callcta{width:100%;text-decoration:none;gap:10px}
+.callcta svg{width:20px;height:20px;flex:none}
+.wdot{width:9px;height:9px;border-radius:50%;background:#fff;flex:none;animation:blinkW 1.1s ease-in-out infinite}
+@keyframes blinkW{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.15;transform:scale(.7)}}
+/* the live dots keep moving even with reduced motion: they are the only signal that someone is waiting */
+@media (prefers-reduced-motion:reduce){.wdot{animation:blinkW 1.1s ease-in-out infinite!important}.gdot{animation:pulseG 1.6s infinite!important}}
+/* contact step: "Contact by" / "Best time" sit on the top edge of their control */
+.form6 .grp{position:relative;margin-top:calc(var(--gap) + 9px)!important}
+.form6 .grp>.gh{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);z-index:2;width:auto!important;max-width:90%;margin:0!important;padding:0 10px;background:#fff;border-radius:999px;font-size:.8125rem!important;line-height:1.5;color:var(--mut);font-weight:700}
+.form6 .grp.bad>.gh,.form6 .bad>.gh{color:var(--err)}
+.tcpa{margin-top:6px}
 </style>
 </head>
 <body>
@@ -398,7 +446,6 @@ main::-webkit-scrollbar{display:none}
   <div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 20 7l15 12"/><path d="M10 16v17h20V16"/><path d="M17 33v-9h6v9"/></svg><span>Construction</span></div>
   <div class="tools">
     <a class="tb call" href="tel:+15550100123" aria-label="(555) 010-0123"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
-    <button type="button" class="tb" id="langB"></button>
   </div>
 </header>
 <div class="prog" id="prog"></div>
@@ -435,7 +482,7 @@ full:'<path d="M5 22 24 7l19 15M9 19v21h30V19M20 40V30h8v10M13 24h5v5h-5zM30 24h
 other:'<path d="M11 37l2-9L31 10l7 7-18 18zM26 15l7 7M7 43h34"/>'};
 
 /* The six steps and their options. Edit labels in T below. */
-const STEPS=['type','details','zip','budget','time','contact'];
+const STEPS=['type','details','zip','time','contact']; /* budget is asked after the request is sent */
 const TYPES=['kitchen','bath','addition','adu','full','other'];
 const DETAIL={kitchen:['full','partial','unsure'],bath:['full','partial','unsure'],addition:['bedroom','living','unsure'],adu:['guest','rental','unsure'],full:['entire','some','unsure']}; /* "other" gets a short text box */
 const BUDGET=['u25','25','50','100','unsure'];
@@ -443,8 +490,8 @@ const TIME=['asap','m1','m3','m6','explore'];
 const METH=['phone','text','email'],WHEN=['morning','afternoon','evening'];
 
 const T={en:{
-ph:'Placeholder',sizeLg:'Larger text',langOther:'Español',stepOf:'Step {n} of 6',back:'Back',cont:'Continue',submit:'Submit Request',sending:'Sending…',checking:'Checking…',optional:'Optional',
-q1:"What's your project?",q1h:'Select all that apply.',
+ph:'Placeholder',sizeLg:'Larger text',langOther:'Español',stepOf:'Step {n} of {m}',back:'Back',cont:'Continue',submit:'Submit Request',sending:'Sending…',checking:'Checking…',optional:'Optional',
+q1:"What's your project?",q1h:"We'll match you with the right contractor.",
 't.kitchen':'Kitchen','t.bath':'Bathroom','t.addition':'Home Addition','t.adu':'ADU','t.full':'Full Renovation','t.other':'Other',
 q2:'Project details',q2h:'Choose one.',q2hm:'Choose one for each.',q2part:'Part {n} of {m}: choose one for each.',pick1:'Choose one.',
 'o.full':'Full Remodel','o.partial':'Partial Remodel','o.bedroom':'Bedroom','o.living':'Living Space','o.other':'Other','o.guest':'Guest House','o.rental':'Rental Unit','o.entire':'Entire Home','o.some':'Some Rooms','o.unsure':'Not Sure',
@@ -454,14 +501,18 @@ q4:'Estimated budget','b.u25':'Under $25K','b.25':'$25K–$50K','b.50':'$50K–$
 q5:'When to start?','tm.asap':'ASAP','tm.m1':'1–3 Months','tm.m3':'3–6 Months','tm.m6':'6+ Months','tm.explore':'Just Exploring',
 q6:'Your contact info',q6h:'Used only to reach you.',first:'First Name',last:'Last Name',phone:'Phone',email:'Email',methodQ:'Contact by','m.phone':'Phone','m.text':'Text','m.email':'Email',whenQ:'Best time (optional)','w.morning':'Morning','w.afternoon':'Afternoon','w.evening':'Evening',
 consent:'I agree to be contacted.',
+/* TCPA consent text. PLACEHOLDER: the company's legal team must approve the final wording and company name. */
+tcpa:'By tapping <b>Submit Request</b>, I agree that Construction and its partners may call or text me at the number above about my project, including with automated technology. Consent is not a condition of purchase. Msg & data rates may apply. Reply STOP to opt out. <a href="#privacy" data-act="privacy">Privacy Policy</a>',
+sentT:'Request sent!',sentH:'Optional: what is your estimated budget?',skip:'Skip',
+callNow:'Call now',liveAgent:'Specialist available now',callAny:'We are here to help, call anytime',before:'Before',after:'After',baL:'Compare before and after',
 okT:'Thank You!',okP1:'Your request has been submitted.',okP2:'Our team will be in touch soon.',yourDetails:'Your details',
 's.type':'Project','s.details':'Details','s.zip':'ZIP Code','s.budget':'Budget','s.time':'Start','s.name':'Name','s.phone':'Phone','s.email':'Email','s.method':'Contact by','s.when':'Best time',
 errType:'Please choose a project.',errMany:'Please complete the fields in red.',errChoose:'Please choose an option.',errDesc:'Please describe your project.',errZip:'Please enter a 5-digit ZIP.',errFirst:'Please enter your first name.',errLast:'Please enter your last name.',errPhone:'Please enter a 10-digit phone.',errEmail:'Please enter a valid email.',errMethod:'Please choose how to contact you.',errConsent:'Please check the box to agree.',
 privacy:'Privacy Policy',licV:'License no. 000000 (placeholder)',protoS:'Prototype: nothing is sent.',
 privP1:"Placeholder text. The company's legal team must write and approve the final policy.",privP2:'It should explain what information is collected, how it is used and shared, how long it is kept, and how to ask for it to be corrected or deleted.',close:'Close',changeX:'Change {x}'
 },es:{
-ph:'Provisional',sizeLg:'Texto más grande',langOther:'English',stepOf:'Paso {n} de 6',back:'Atrás',cont:'Continuar',submit:'Enviar solicitud',sending:'Enviando…',checking:'Verificando…',optional:'Opcional',
-q1:'¿Cuál es su proyecto?',q1h:'Seleccione todas las que correspondan.',
+ph:'Provisional',sizeLg:'Texto más grande',langOther:'English',stepOf:'Paso {n} de {m}',back:'Atrás',cont:'Continuar',submit:'Enviar solicitud',sending:'Enviando…',checking:'Verificando…',optional:'Opcional',
+q1:'¿Cuál es su proyecto?',q1h:'Le conectamos con el contratista ideal.',
 't.kitchen':'Cocina','t.bath':'Baño','t.addition':'Ampliación','t.adu':'ADU','t.full':'Renovación total','t.other':'Otro',
 q2:'Detalles del proyecto',q2h:'Elija una.',q2hm:'Elija una para cada uno.',q2part:'Parte {n} de {m}: elija una para cada uno.',pick1:'Elija una.',
 'o.full':'Completa','o.partial':'Parcial','o.bedroom':'Dormitorio','o.living':'Sala de estar','o.other':'Otro','o.guest':'Casa de huéspedes','o.rental':'Unidad de alquiler','o.entire':'Toda la casa','o.some':'Algunas áreas','o.unsure':'No sé',
@@ -471,6 +522,9 @@ q4:'Presupuesto estimado','b.u25':'Menos de $25K','b.25':'$25K–$50K','b.50':'$
 q5:'¿Cuándo empezar?','tm.asap':'Lo antes posible','tm.m1':'1–3 meses','tm.m3':'3–6 meses','tm.m6':'Más de 6 meses','tm.explore':'Solo explorando',
 q6:'Sus datos de contacto',q6h:'Solo para contactarle.',first:'Nombre',last:'Apellido',phone:'Teléfono',email:'Correo',methodQ:'Contactar por','m.phone':'Llamada','m.text':'Texto','m.email':'Correo',whenQ:'Mejor horario (opcional)','w.morning':'Mañana','w.afternoon':'Tarde','w.evening':'Noche',
 consent:'Acepto que me contacten.',
+tcpa:'Al tocar <b>Enviar solicitud</b>, acepto que Construction y sus socios me llamen o envíen mensajes de texto al número indicado sobre mi proyecto, incluso con tecnología automatizada. El consentimiento no es condición de compra. Pueden aplicarse tarifas de mensajes y datos. Responda STOP para cancelar. <a href="#privacy" data-act="privacy">Política de privacidad</a>',
+sentT:'¡Solicitud enviada!',sentH:'Opcional: ¿cuál es su presupuesto estimado?',skip:'Omitir',
+callNow:'Llamar ahora',liveAgent:'Especialista disponible ahora',callAny:'Estamos para ayudarle, llame cuando quiera',before:'Antes',after:'Después',baL:'Comparar antes y después',
 okT:'¡Gracias!',okP1:'Su solicitud fue enviada.',okP2:'Nuestro equipo se comunicará con usted pronto.',yourDetails:'Sus datos',
 's.type':'Proyecto','s.details':'Detalles','s.zip':'Código postal','s.budget':'Presupuesto','s.time':'Inicio','s.name':'Nombre','s.phone':'Teléfono','s.email':'Correo','s.method':'Contacto por','s.when':'Mejor horario',
 errType:'Elija un proyecto.',errMany:'Complete los campos en rojo.',errChoose:'Elija una opción.',errDesc:'Describa su proyecto.',errZip:'Escriba 5 dígitos.',errFirst:'Escriba su nombre.',errLast:'Escriba su apellido.',errPhone:'Escriba 10 dígitos.',errEmail:'Escriba un correo válido.',errMethod:'Elija cómo contactarle.',errConsent:'Marque la casilla.',
@@ -484,7 +538,7 @@ const isTest=v=>TEST&&String(v||'').trim().toLowerCase()==='test';
 /* removes the sample answers an earlier test build saved in this browser */
 const OLDV={zip:'90210',first:'Test',last:'Test',phone:'(555) 010-0123',email:'test@test.com'};
 const fillTest=()=>{if(S.first==='Test'&&S.last==='Test'&&S.email==='test@test.com')for(const k in OLDV)if(S[k]===OLDV[k])S[k]=''};
-const DEF=()=>({i:0,far:0,dp:0,lang:'en',size:'md',types:[],det:{},desc:'',zip:'',zipSt:null,zipAck:'',budget:null,time:null,first:'',last:'',phone:'',email:'',method:'phone',when:null,consent:false,done:null});
+const DEF=()=>({i:0,far:0,dp:0,lang:'en',size:'md',types:[],det:{},desc:'',zip:'',zipSt:null,zipAck:'',budget:null,time:null,first:'',last:'',phone:'',email:'',method:'phone',when:null,consent:false,done:null,after:null});
 let S=DEF(),errs=[],busy=false;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -496,6 +550,10 @@ const live=m=>{const l=document.getElementById('live');if(!l)return;l.textConten
 const save=()=>{try{sessionStorage.setItem('lead-six-v1',JSON.stringify(S))}catch(e){}};
 const digits=v=>{let d=v.replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);return d};
 const fmtPhone=v=>{const d=digits(v);return d.length===10?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:v};
+/* formats as the person types: (555 → (555) 010 → (555) 010-0123, never more than 10 digits */
+const liveDigits=v=>v.replace(/\D/g,'').replace(/^1+/,'').slice(0,10); /* a leading 1 is the US country code, never part of the number */
+const livePhone=v=>{const d=liveDigits(v);if(!d)return '';if(d.length<=3)return '('+d;if(d.length<=6)return `(${d.slice(0,3)}) ${d.slice(3)}`;return `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`};
+const liveEmail=v=>{let x=v.replace(/[^A-Za-z0-9._%+\-@']/g,'');const i=x.indexOf('@');if(i>=0)x=x.slice(0,i+1)+x.slice(i+1).replace(/@/g,'');return x.slice(0,254)};
 const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
 const needEmail=()=>S.method==='email';
 
@@ -512,7 +570,7 @@ function field(id,label,{type='text',val='',attrs='',opt=false}={}){
 
 /* ---------- screens ---------- */
 function screen(id){
-  if(id==='type')return head(t('q1'),t('q1h'))+`<fieldset aria-labelledby="sh" aria-describedby="sh-h type-err">${slot('type')}<div class="tiles">${TYPES.map(k=>`<label class="tile"><input type="checkbox" name="type" id="type-${k}" value="${k}"${S.types.includes(k)?' checked':''}><span class="mk" aria-hidden="true">${CHECK}</span><svg class="ic" viewBox="0 0 48 48" aria-hidden="true">${ICONS[k]}</svg><span><b>${t('t.'+k)}</b></span></label>`).join('')}</div></fieldset>`;
+  if(id==='type')return head(t('q1'),t('q1h'))+`<fieldset aria-labelledby="sh" aria-describedby="sh-h type-err">${slot('type')}<div class="tiles">${TYPES.map(k=>`<label class="tile"><input type="radio" name="type" id="type-${k}" value="${k}"${S.types.includes(k)?' checked':''}><span class="mk" aria-hidden="true">${CHECK}</span><svg class="ic" viewBox="0 0 48 48" aria-hidden="true">${ICONS[k]}</svg><span><b>${t('t.'+k)}</b></span></label>`).join('')}</div></fieldset>`;
   if(id==='details'){
     const many=S.types.length>1;
     const pg=detPages(),dp=Math.min(S.dp||0,pg.length-1);
@@ -528,11 +586,12 @@ function screen(id){
   if(id==='budget')return head(t('q4'),t('pick1'))+`<fieldset aria-labelledby="sh">${list('budget','radio',BUDGET.map(v=>[v,t('b.'+v)]),S.budget)}</fieldset>`;
   if(id==='time')return head(t('q5'),t('pick1'))+`<fieldset aria-labelledby="sh">${list('time','radio',TIME.map(v=>[v,t('tm.'+v)]),S.time)}</fieldset>`;
   if(id==='contact')return head(t('q6'),t('q6h'))+`<div class="form6">
-    <div class="row2">${field('first',t('first'),{val:S.first,attrs:'autocomplete="given-name"'})}${field('last',t('last'),{val:S.last,attrs:'autocomplete="family-name"'})}</div>
-    <div class="row2">${field('phone',t('phone'),{type:'tel',val:S.phone,opt:needEmail(),attrs:'autocomplete="tel" inputmode="tel"'})}${field('email',t('email'),{type:'email',val:S.email,opt:!needEmail(),attrs:'autocomplete="email" spellcheck="false"'})}</div>
-    <fieldset class="grp" aria-labelledby="mq"><h2 class="gh" id="mq">${t('methodQ')}</h2>${list('method','radio',METH.map(v=>[v,t('m.'+v)]),S.method,'row3',SM)}</fieldset>
-    <fieldset class="grp" aria-labelledby="wq"><h2 class="gh" id="wq">${t('whenQ')}</h2>${list('when','radio',WHEN.map(v=>[v,t('w.'+v)]),S.when,'row3',SM)}</fieldset>
-    ${slot('consent')}<label class="ch checkbox cons1"><input type="checkbox" name="consent" id="consent"${S.consent?' checked':''} aria-required="true" aria-describedby="consent-err"><span class="mk" aria-hidden="true">${CHECK}</span><span>${t('consent')}</span></label>
+    <div class="row2">${field('first',t('first'),{val:S.first,attrs:'autocomplete="given-name" maxlength="40"'})}${field('last',t('last'),{val:S.last,attrs:'autocomplete="family-name" maxlength="40"'})}</div>
+    ${field('phone',t('phone'),{type:'tel',val:S.phone,opt:needEmail(),attrs:'autocomplete="tel" inputmode="tel"'})}
+    ${field('email',t('email'),{type:'email',val:S.email,opt:!needEmail(),attrs:'autocomplete="email" spellcheck="false" autocapitalize="off" maxlength="254"'})}
+    <fieldset class="grp" aria-labelledby="mq"><h2 class="gh" id="mq">${t('methodQ')}</h2>${list('method','radio',METH.map(v=>[v,t('m.'+v)]),S.method,'row3 seg',SM)}</fieldset>
+    <fieldset class="grp" aria-labelledby="wq"><h2 class="gh" id="wq">${t('whenQ')}</h2>${list('when','radio',WHEN.map(v=>[v,t('w.'+v)]),S.when,'row3 seg',SM)}</fieldset>
+    <p class="tcpa" id="tcpa">${t('tcpa')}</p>
   </div>`;
   return '';
 }
@@ -556,8 +615,26 @@ function detRows(){
   if(!r.some(([k])=>k===dt))S.types.forEach(x=>out.unshift([t('t.'+x),'\u2014']));
   return out;
 }
+/* MOCK inbound number for the thank-you page and header. Replace with the client's real tracking number. */
+const CALL_NUM='(555) 010-0123',CALL_TEL='+15550100123';
+/* Before/after photos per project. Put the client's own photo URLs here; until then an illustrated placeholder is shown. */
+const BA_PHOTOS={kitchen:{before:'',after:''},bath:{before:'',after:''},addition:{before:'',after:''},adu:{before:'',after:''},full:{before:'',after:''},other:{before:'',after:''}};
+function baArt(ty,side){
+  const ph=(BA_PHOTOS[ty]||{})[side];if(ph)return `<img src="${esc(ph)}" alt="" loading="lazy">`;
+  const icon=ICONS[ty]||ICONS.other;
+  return side==='before'
+    ? `<svg class="ba-art" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="100" fill="#d9dbde"/><path d="M0 78h160v22H0z" fill="#c3c6ca"/><path d="M12 20l18 6M120 14l22 10M30 84l26-4M104 88l30-6" stroke="#b1b5ba" stroke-width="2"/><g transform="translate(56 26) scale(1)" fill="none" stroke="#8d9299" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${icon}</g></svg>`
+    : `<svg class="ba-art" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="baG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaf2fb"/><stop offset="1" stop-color="#cfe0f3"/></linearGradient></defs><rect width="160" height="100" fill="url(#baG)"/><path d="M0 78h160v22H0z" fill="#b9d0ea"/><g transform="translate(56 26)" fill="none" stroke="#1f4e79" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${icon}</g><path d="M118 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM36 30l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#fff"/></svg>`;
+}
 function doneHTML(){
-  return `<div class="done q"><div class="okmark">${CHECK}</div><h1 tabindex="-1" id="sh">${t('okT')}</h1><p class="sub one" style="margin:0 auto 4px!important"><span>${t('okP1')}</span></p><p class="sub one"><span>${t('okP2')}</span></p><button type="button" class="btn sec small" data-act="details" id="detB">${t('yourDetails')}</button></div>`;
+  if(S.after==='budget')return `<div class="done q post"><div class="okmark sm">${CHECK}</div><h1 tabindex="-1" id="sh"><span>${t('sentT')}</span></h1><p class="sub one"><span>${t('sentH')}</span></p><fieldset aria-labelledby="sh">${list('budget','radio',BUDGET.map(v=>[v,t('b.'+v)]),S.budget)}</fieldset></div>`;
+  const ty=S.types[0]||'other';
+  return `<div class="done q thx"><h1 tabindex="-1" id="sh"><span>${t('okT')}</span></h1><p class="sub one"><span>${t('okP1')}</span></p>
+  <div class="ba" style="--pos:50%"><div class="ba-img">${baArt(ty,'after')}</div><div class="ba-img ba-before">${baArt(ty,'before')}</div>
+    <span class="ba-tag l">${t('before')}</span><span class="ba-tag r">${t('after')}</span><span class="ba-line" aria-hidden="true"><i></i></span>
+    <input type="range" class="ba-range" min="0" max="100" value="50" aria-label="${t('baL')}"></div>
+  <p class="agent" id="agent"><span class="gdot" aria-hidden="true"></span><span id="agentT">${t('liveAgent')} · <b id="cd">5:00</b></span></p>
+  <button type="button" class="btn sec small" data-act="details" id="detB">${t('yourDetails')}</button></div>`;
 }
 
 /* ---------- validation ---------- */
@@ -567,7 +644,7 @@ function vField(id){
   if(id==='zip')return /^\d{5}$/.test(v)&&v!=='00000'?null:'errZip';
   if(id==='first')return v?null:'errFirst';
   if(id==='last')return v?null:'errLast';
-  if(id==='phone')return !v?(needEmail()?null:'errPhone'):digits(v).length===10?null:'errPhone';
+  if(id==='phone')return !v?(needEmail()?null:'errPhone'):/^[2-9]\d{9}$/.test(digits(v))?null:'errPhone';
   if(id==='email')return !v?(needEmail()?'errEmail':null):emailOk(v)?null:'errEmail';
   if(id==='desc')return v.length>=3?null:'errDesc';
   return null;
@@ -579,7 +656,7 @@ function validate(id){
   if(id==='zip'){const k=vField('zip');if(k)add('zip',k)}
   if(id==='budget'&&!S.budget)add('budget','errChoose','budget-u25');
   if(id==='time'&&!S.time)add('time','errChoose','time-asap');
-  if(id==='contact'){for(const f of['first','last','phone','email']){const k=vField(f);if(k)add(f,k)}if(!S.method)add('method','errMethod','method-phone');if(!S.consent)add('consent','errConsent')}
+  if(id==='contact'){for(const f of['first','last','phone','email']){const k=vField(f);if(k)add(f,k)}if(!S.method)add('method','errMethod','method-phone')}
   return e;
 }
 function paintErrors(){
@@ -602,17 +679,19 @@ function clearErr(id){if(!errs.some(e=>e.id===id))return;errs=errs.filter(e=>e.i
 function statics(){
   document.documentElement.lang=S.lang;
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});
-  const lb=$('#langB');lb.textContent=t('langOther');lb.lang=S.lang==='en'?'es':'en';
+  /* 4. phone number in the header only after the ZIP check passes */
+  const call=$('.tb.call');if(call){const show=!!S.done||(S.i>STEPS.indexOf('zip')&&S.zipSt==='in');call.hidden=!show}
 }
 function progHTML(){
   if(S.done)return '';
   const n=S.i+1;
   const back=S.i>0?`<button type="button" class="lnk back" data-act="back">${ARR_L}<span>${t('back')}</span></button>`:'';
   return `<div class="prow"><span class="pb">${back}</span><div class="segs">${STEPS.map((x,k)=>{const w=k<=S.i?100:0;
-    return k!==S.i&&k<=S.far?`<button type="button" data-step="${k}" aria-label="${t('changeX',{x:t('stepOf',{n:k+1})})}"><i style="width:${w}%"></i></button>`:`<span${k===S.i?' aria-current="step"':''}><i style="width:${w}%"></i></span>`}).join('')}</div><span class="pn" aria-hidden="true">${n}/6</span><span class="vh">${t('stepOf',{n})}</span></div>`;
+    return k!==S.i&&k<=S.far?`<button type="button" class="${k>S.i?'ahead':''}" data-step="${k}" aria-label="${t('changeX',{x:t('stepOf',{n:k+1,m:STEPS.length})})}"><i style="width:${w}%"></i></button>`:`<span${k===S.i?' aria-current="step"':''}><i style="width:${w}%"></i></span>`}).join('')}</div><span class="pn" aria-hidden="true">${n}/${STEPS.length}</span><span class="vh">${t('stepOf',{n,m:STEPS.length})}</span></div>`;
 }
 function navHTML(){
-  if(S.done)return '';
+  if(S.done&&S.after==='budget')return `<button type="button" class="btn pri" id="cont" data-act="afterNext">${S.budget?t('cont'):t('skip')}${ARR_R}</button>`;
+  if(S.done)return `<a class="btn pri callcta" href="tel:${CALL_TEL}"><span class="wdot" aria-hidden="true"></span>${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'}<span>${t('callNow')} ${CALL_NUM}</span></a>`;
   const last=S.i===STEPS.length-1;
   return `<button type="submit" form="pane" class="btn pri" id="cont">${last?t('submit'):t('cont')}${last?'':ARR_R}</button>`;
 }
@@ -702,11 +781,25 @@ async function next(){
   if(id==='details'&&(S.dp||0)<detPages().length-1){S.dp=(S.dp||0)+1;errs=[];render(1);$('#main').scrollTop=0;$('#sh')?.focus({preventScroll:true});save();return}
   go(S.i+1);
 }
+function afterNext(){
+  if(busy||!S.done||S.after!=='budget')return;
+  if(S.budget)console.info('Simulated lead update (not sent): budget',en('b.'+S.budget));
+  S.after='thanks';errs=[];render(1);$('#main').scrollTop=0;$('#sh')?.focus({preventScroll:true});startCountdown();
+}
+/* thank-you countdown: a specialist is holding for 5 minutes (MOCK, should follow real call-center availability) */
+let cdTimer=null;
+function startCountdown(){
+  clearInterval(cdTimer);let left=300;
+  const tick=()=>{const el=$('#cd');if(!el){clearInterval(cdTimer);return}
+    if(left<=0){clearInterval(cdTimer);const a=$('#agentT');if(a)a.textContent=t('callAny');return}
+    el.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');left--};
+  tick();cdTimer=setInterval(tick,1000);
+}
 async function submit(){
   busy=true;busyBtn(t('sending'));await wait(1400);
   const now=new Date(),pad=x=>String(x).padStart(2,'0');
   const leadId=`LD-${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}-${Math.floor(1000+Math.random()*9000)}`;
-  S.done={leadId,ts:now.getTime(),status:S.zipSt==='out'?'Outside service area: review':'New',record:Object.fromEntries(rows(en)),consent:S.consent,language:S.lang};
+  S.after='budget';S.done={leadId,ts:now.getTime(),status:S.zipSt==='out'?'Outside service area: review':'New',record:Object.fromEntries(rows(en)),tcpa:{text:T.en.tcpa.replace(/<[^>]+>/g,''),shownLanguage:S.lang,agreedAt:now.toISOString()},language:S.lang};
   console.info('Simulated lead (not sent):',S.done);
   errs=[];
   const b=$('#cont');
@@ -721,7 +814,7 @@ async function submit(){
   fx.querySelector('svg').animate([{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1)'}],{duration:320,delay:300,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'both'});
   await m1.finished;await wait(260);
   render(0);$('#main').scrollTop=0;
-  const mk=$('.okmark'),txt=[$('#sh'),...document.querySelectorAll('.done .sub'),$('#detB')].filter(Boolean);
+  const mk=$('.okmark'),txt=[$('#sh'),...document.querySelectorAll('.done .sub,.done fieldset'),$('#cont'),$('#detB')].filter(Boolean);
   mk.style.visibility='hidden';txt.forEach(e=>e.style.opacity='0');
   const q=mk.getBoundingClientRect();
   const m2=fx.animate([{...k1,top:r.top+'px',height:d+'px'},{left:q.left+'px',top:q.top+'px',width:q.width+'px',height:q.height+'px',borderRadius:q.width/2+'px',backgroundColor:GREEN}],{duration:620,easing:ease,fill:'forwards'});
@@ -732,30 +825,38 @@ async function submit(){
 }
 
 /* ---------- events ---------- */
+/* A tap or click on a single-choice answer moves on by itself (fewest clicks).
+   Keyboard users moving through options with arrow keys are not moved on. */
+let byPointer=false;
+document.addEventListener('pointerdown',()=>{byPointer=true},true);
+document.addEventListener('keydown',()=>{byPointer=false},true);
+function autoNext(){if(!byPointer)return;setTimeout(()=>{if(!busy)(S.done?afterNext():next())},320)}
 const form=$('#pane');
 form.addEventListener('submit',e=>{e.preventDefault();next()});
 form.addEventListener('change',e=>{
   const el=e.target,n=el.name;if(!n)return;
-  if(n==='type'){const a=S.types.filter(x=>x!==el.value);if(el.checked)a.push(el.value);S.types=TYPES.filter(x=>a.includes(x));clearErr('type')}
-  else if(n.startsWith('d_')){S.det[n.slice(2)]=el.value;clearErr(n)}
-  else if(n==='budget'||n==='time'||n==='when'){S[n]=el.value;clearErr(n)}
+  if(n==='type'){if(S.types[0]!==el.value){S.types=[el.value];S.dp=0}clearErr('type');autoNext()}
+  else if(n.startsWith('d_')){S.det[n.slice(2)]=el.value;clearErr(n);if(pageTypes().every(x=>x!=='other'&&S.det[x]))autoNext()}
+  else if(n==='budget'){S.budget=el.value;if(S.done)S.done.record['Budget']=en('b.'+el.value);autoNext()}
+  else if(n==='time'||n==='when'){S[n]=el.value;clearErr(n);if(n==='time')autoNext()}
   else if(n==='method'){S.method=el.value;errs=errs.filter(x=>x.id!=='method'&&!((x.id==='phone'||x.id==='email')&&!vField(x.id)));render(0)}
-  else if(n==='consent'){S.consent=el.checked;clearErr('consent')}
   save();
 });
 form.addEventListener('input',e=>{
   const el=e.target,n=el.name;
   if(el.type==='radio'||el.type==='checkbox')return;
   if(n==='zip'){const raw=el.value,v=TEST&&/^[a-z]+$/i.test(raw)&&'test'.startsWith(raw.toLowerCase())?raw:raw.replace(/\D/g,'').slice(0,5);if(v!==el.value)el.value=v;S.zip=v;const z=$('#sh-h');if(z&&z.classList.contains('warnline')&&S.zipAck!==v){z.classList.remove('warnline');z.dataset.txt=t('q3h');z.innerHTML=`<span>${t('q3h')}</span>`}}
-  else if(['first','last','phone','email','desc'].includes(n))S[n]=el.value;
+  else if(n==='phone'){const raw=el.value,v=TEST&&/^[a-z]+$/i.test(raw)&&'test'.startsWith(raw.toLowerCase())?raw:livePhone(raw);if(v!==raw){el.value=v;el.setSelectionRange(v.length,v.length)}S.phone=v}
+  else if(n==='email'){const raw=el.value,v=liveEmail(raw);if(v!==raw){const c=Math.max(0,el.selectionStart-(raw.length-v.length));el.value=v;try{el.setSelectionRange(c,c)}catch(_){}}S.email=v}
+  else if(['first','last','desc'].includes(n))S[n]=el.value;
   else return;
   if(errs.some(x=>x.id===n)&&!vField(n))clearErr(n);
   save();
 });
+form.addEventListener('input',e=>{if(e.target.matches('.ba-range'))e.target.closest('.ba').style.setProperty('--pos',e.target.value+'%')});
 form.addEventListener('focusout',e=>{const el=e.target;if(el.name==='phone'&&el.value){const f=fmtPhone(el.value);if(f!==el.value){el.value=f;S.phone=f;save()}}});
 document.addEventListener('click',e=>{
   const sg=e.target.closest('[data-step]');if(sg){go(+sg.dataset.step,-1);return}
-  if(e.target.closest('#langB')){S.lang=S.lang==='en'?'es':'en';render(0);return}
   const a=e.target.closest('[data-act]');if(!a)return;
   const act=a.dataset.act;
   if(act==='back'&&STEPS[S.i]==='details'&&(S.dp||0)>0){S.dp--;errs=[];render(-1);$('#sh')?.focus({preventScroll:true});save();return}
@@ -764,6 +865,7 @@ document.addEventListener('click',e=>{
   else if(act==='closePriv')$('#priv').close();
   else if(act==='details'){$('#detH').textContent=t('yourDetails');$('#detC').textContent=t('close');$('#detL').innerHTML=detRows().map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');$('#detD').showModal();$('#detC').focus()}
   else if(act==='closeDet')$('#detD').close();
+  else if(act==='afterNext')afterNext();
 });
 
 function intro(){
@@ -786,6 +888,9 @@ function start(data){
   let saved=null;try{saved=JSON.parse(sessionStorage.getItem('lead-six-v1'))}catch(e){}
   S=Object.assign(DEF(),saved||{},data&&data.types?data:{});
   if(S.done)S=Object.assign(DEF(),{lang:S.lang,size:S.size});
+  /* language comes from the ad link: ?lang=es (or utm_lang=es). Default English. */
+  const qp=new URLSearchParams(location.search),L=(qp.get('lang')||qp.get('utm_lang')||'').toLowerCase();
+  if(L.startsWith('es'))S.lang='es';else if(L.startsWith('en'))S.lang='en';
   fillTest();if(!S.method)S.method='phone';
   S.i=0;S.far=0;busy=false;render(0);
 }
