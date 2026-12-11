@@ -385,6 +385,11 @@ main::-webkit-scrollbar{display:none}
 /* every label keeps inside its button */
 .ch,.tile{overflow:hidden}
 .lrow>*{display:block;white-space:nowrap;overflow:hidden;min-width:0}
+/* very short screens (phone turned sideways, old small phones): compact header and footer */
+@media (max-height:520px){.bar{padding-block:6px!important}#prog{min-height:40px!important}.foot{padding-block:8px!important}.lrow{margin-top:6px!important}.col{padding-block:8px!important}}
+.navrow{width:calc(var(--w) / var(--z,1))!important}
+.foot{transition:box-shadow .2s}
+.foot.more{box-shadow:0 -10px 14px -10px rgb(20 30 45/.28)}
 </style>
 </head>
 <body>
@@ -614,7 +619,7 @@ function navHTML(){
 /* One button height per screen size, the same on every step.
    It is the largest height at which the fullest steps (1 and 6) fit without scrolling.
    Step 2 then shows two projects per screen only if two fit at that height, otherwise one. */
-let rowFor='',DPP=2;
+let rowFor='',DPP=2,ZFIX=1;
 function sizeRows(){
   const main=$('#main'),col=$('.col');if(!main||!col)return false;
   const key=innerWidth+'x'+innerHeight+S.lang;if(key===rowFor)return false;
@@ -631,7 +636,10 @@ function sizeRows(){
   S.types=['kitchen','bath'];S.det={};S.dp=0;DPP=2;const two=html('details');Object.assign(S,keep);
   const need=(h,r)=>{root.setProperty('--row',r+'px');box.innerHTML=h;return box.scrollHeight},avail=r=>avail0+(cur-r); /* the footer button grows with the row */
   let row=40;for(let r=60;r>=40;r-=2){if(full.every(h=>need(h,r)<=avail(r))){row=r;break}}
-  DPP=need(two,row)<=avail(row)?2:1;
+  /* still too tall at the smallest row: one scale for every step on this screen size (never below 80%, then the step scrolls) */
+  const worst=Math.max(...full.map(h=>need(h,row)));
+  ZFIX=worst>avail(row)?Math.max(.8,Math.floor(avail(row)/worst*1000)/1000):1;
+  DPP=need(two,row)*ZFIX<=avail(row)?2:1;
   box.remove();root.setProperty('--row',row+'px');
   return DPP!==oldD;
 }
@@ -649,14 +657,14 @@ function oneLine(){
 }
 const editing=()=>{const a=document.activeElement;return !!a&&a.matches('input:not([type=radio]):not([type=checkbox]),textarea')};
 function fit(){
-  oneLine();
+  oneLine();setTimeout(moreHint,0);
   const main=$('#main'),col=$('.col');if(!main||!col)return;
   if(editing()&&document.documentElement.classList.contains('kb'))return; /* keyboard open: keep sizes, let the field scroll into view */
   if(sizeRows()&&!S.done&&STEPS[S.i]==='details'){S.dp=Math.min(S.dp||0,detPages().length-1);render(0);return}
-  col.style.zoom='';col.style.removeProperty('--z');
-  const avail=main.clientHeight,need=col.scrollHeight;
-  const z=need>avail?Math.max(.6,(avail-2)/need):1;
-  if(z<1){const zz=Math.floor(z*1000)/1000;col.style.zoom=String(zz);col.style.setProperty('--z',zz)}
+  /* same scale on every step of this screen size, the main button included */
+  const nav=$('#nav');
+  if(ZFIX<1){col.style.zoom=String(ZFIX);col.style.setProperty('--z',ZFIX);if(nav){nav.style.zoom=String(ZFIX);nav.style.setProperty('--z',ZFIX)}}
+  else{col.style.zoom='';col.style.removeProperty('--z');if(nav){nav.style.zoom='';nav.style.removeProperty('--z')}}
 }
 function render(dir){
   sizeRows();
@@ -805,6 +813,9 @@ document.body.style.transition='transform .25s ease';
 if(VV){VV.addEventListener('resize',onVV);VV.addEventListener('scroll',onVV)}
 document.addEventListener('focusin',()=>{setTimeout(onVV,60);setTimeout(onVV,400)});
 document.addEventListener('focusout',()=>setTimeout(onVV,150));
+/* soft shadow above the footer while more of the step is below (short screens only) */
+function moreHint(){const m=$('#main'),f=$('.foot');if(m&&f)f.classList.toggle('more',m.scrollHeight-m.clientHeight-m.scrollTop>4)}
+$('#main').addEventListener('scroll',moreHint,{passive:true});
 let fitWH='';const fitRO=new ResizeObserver(()=>{const m=$('#main'),k=m.clientWidth+'x'+m.clientHeight;if(k===fitWH)return;fitWH=k;fit()});fitRO.observe($('#main'));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{rowFor='';fit()});
 }
