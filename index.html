@@ -382,6 +382,9 @@ main::-webkit-scrollbar{display:none}
 .tile{grid-template-columns:calc(var(--row) * .66 + 8px) minmax(0,1fr) 28px!important;height:var(--row);padding-block:0!important}
 /* progress row is the same height on every step, with or without Back */
 #prog{min-height:52px;box-sizing:border-box}
+/* every label keeps inside its button */
+.ch,.tile{overflow:hidden}
+.lrow>*{display:block;white-space:nowrap;overflow:hidden;min-width:0}
 </style>
 </head>
 <body>
@@ -485,7 +488,7 @@ const en=k=>T.en[k]??k;
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const live=m=>{const l=document.getElementById('live');if(!l)return;l.textContent='';setTimeout(()=>{l.textContent=m},50)};
-const save=()=>{try{localStorage.setItem('lead-six-v1',JSON.stringify(S))}catch(e){}};
+const save=()=>{try{sessionStorage.setItem('lead-six-v1',JSON.stringify(S))}catch(e){}};
 const digits=v=>{let d=v.replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);return d};
 const fmtPhone=v=>{const d=digits(v);return d.length===10?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:v};
 const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
@@ -614,7 +617,9 @@ function navHTML(){
 let rowFor='',DPP=2;
 function sizeRows(){
   const main=$('#main'),col=$('.col');if(!main||!col)return false;
-  const key=innerWidth+'x'+innerHeight+S.lang;if(key===rowFor)return false;rowFor=key;
+  const key=innerWidth+'x'+innerHeight+S.lang;if(key===rowFor)return false;
+  if(editing()&&rowFor&&rowFor.split('x')[0]==String(innerWidth))return false; /* keyboard opening is not a new screen size */
+  rowFor=key;
   const cur=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--row'))||56,avail0=main.clientHeight;
   const root=document.documentElement.style,z=col.style.zoom;col.style.zoom='';
   const box=document.createElement('div');box.className='col';box.setAttribute('aria-hidden','true');
@@ -630,21 +635,27 @@ function sizeRows(){
   box.remove();root.setProperty('--row',row+'px');
   return DPP!==oldD;
 }
+/* Shrinks any line whose text is wider than its box. It measures the drawn text itself,
+   which works the same in Safari (iPhone), Chrome and Firefox. */
+const textW=el=>{const r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().width};
 function oneLine(){
-  for(const el of document.querySelectorAll('#pane h1>span,#pane .sub>span,#pane .ch>span:last-child,#pane .tile b,#pane .gh,.form6 .f>label')){
+  for(const el of document.querySelectorAll('#pane h1>span,#pane .sub>span,#pane .ch>span:last-child,#pane .tile b,#pane .gh,.form6 .f>label,.lrow>*')){
     el.style.removeProperty('font-size');
-    let fs=parseFloat(getComputedStyle(el).fontSize),min=el.closest('h1')?20:13;
-    while(el.scrollWidth>el.clientWidth+1&&fs>min){fs-=1;el.style.setProperty('font-size',fs+'px','important')}
+    let fs=parseFloat(getComputedStyle(el).fontSize),min=el.closest('h1')?18:11;
+    const room=()=>{const b=el.getBoundingClientRect(),cs=getComputedStyle(el);return b.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)};
+    while(textW(el)>room()+.5&&fs>min){fs-=.5;el.style.setProperty('font-size',fs+'px','important')}
   }
   for(const g of [document.querySelector('#pane .form6'),...document.querySelectorAll('#pane .choices.two')].filter(Boolean)){const sp=[...g.querySelectorAll(g.matches('.form6')?'.row3 .ch>span:last-child':'.ch>span:last-child')],m=Math.min(...sp.map(e=>parseFloat(getComputedStyle(e).fontSize)));sp.forEach(e=>e.style.setProperty('font-size',m+'px','important'))}
 }
+const editing=()=>{const a=document.activeElement;return !!a&&a.matches('input:not([type=radio]):not([type=checkbox]),textarea')};
 function fit(){
   oneLine();
   const main=$('#main'),col=$('.col');if(!main||!col)return;
+  if(editing()&&document.documentElement.classList.contains('kb'))return; /* keyboard open: keep sizes, let the field scroll into view */
   if(sizeRows()&&!S.done&&STEPS[S.i]==='details'){S.dp=Math.min(S.dp||0,detPages().length-1);render(0);return}
   col.style.zoom='';col.style.removeProperty('--z');
   const avail=main.clientHeight,need=col.scrollHeight;
-  const z=need>avail?Math.max(.69,(avail-2)/need):1;
+  const z=need>avail?Math.max(.6,(avail-2)/need):1;
   if(z<1){const zz=Math.floor(z*1000)/1000;col.style.zoom=String(zz);col.style.setProperty('--z',zz)}
 }
 function render(dir){
@@ -764,7 +775,7 @@ function intro(){
   },1000);
 }
 function start(data){
-  let saved=null;try{saved=JSON.parse(localStorage.getItem('lead-six-v1'))}catch(e){}
+  let saved=null;try{saved=JSON.parse(sessionStorage.getItem('lead-six-v1'))}catch(e){}
   S=Object.assign(DEF(),saved||{},data&&data.types?data:{});
   if(S.done)S=Object.assign(DEF(),{lang:S.lang,size:S.size});
   fillTest();if(!S.method)S.method='phone';
@@ -773,6 +784,27 @@ function start(data){
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 intro();
+/* Phone keyboard: nothing shrinks or hides. If the box being typed in would sit behind the keyboard,
+   the page slides up just enough to show that box right above the keyboard, and slides back when the keyboard closes. */
+const VV=window.visualViewport;let kbOpen=false,kbShift=0;
+function onVV(){
+  if(!VV)return;
+  const el=document.activeElement,open=editing()&&VV.height<innerHeight*.85;
+  kbOpen=open;document.documentElement.classList.toggle('kb',open);
+  let shift=0;
+  if(open){
+    const r=el.getBoundingClientRect(),top=r.top+kbShift,bottom=r.bottom+kbShift;
+    const visTop=VV.offsetTop+12,visBottom=VV.offsetTop+VV.height-16;
+    shift=Math.max(0,bottom-visBottom);
+    if(top-shift<visTop)shift=Math.max(0,top-visTop);
+  }
+  if(shift!==kbShift){kbShift=shift;document.body.style.transform=shift?`translateY(${-shift}px)`:''}
+  if(!open)fit();
+}
+document.body.style.transition='transform .25s ease';
+if(VV){VV.addEventListener('resize',onVV);VV.addEventListener('scroll',onVV)}
+document.addEventListener('focusin',()=>{setTimeout(onVV,60);setTimeout(onVV,400)});
+document.addEventListener('focusout',()=>setTimeout(onVV,150));
 let fitWH='';const fitRO=new ResizeObserver(()=>{const m=$('#main'),k=m.clientWidth+'x'+m.clientHeight;if(k===fitWH)return;fitWH=k;fit()});fitRO.observe($('#main'));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{rowFor='';fit()});
 }
