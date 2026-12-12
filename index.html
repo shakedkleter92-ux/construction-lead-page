@@ -513,6 +513,7 @@ body:has(#pane .thx) #prog{visibility:hidden!important;height:0!important;min-he
 .thx .faq details p{margin:0 2px 12px;color:var(--mut);font-size:.9rem;line-height:1.45}
 .foot{border-top:0!important;box-shadow:none!important} /* no line above the footer */
 .form6 .row2 .f{margin-bottom:0!important} /* same 8px gap between every contact box */
+#kbkeep{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;border:0;padding:0;margin:0;font-size:16px;pointer-events:none;caret-color:transparent}
 /* footer only when the step has a button */
 /* step 1: one choice, no checkboxes */
 .tile .mk{display:none!important}
@@ -557,6 +558,7 @@ body:has(#pane .thx) #prog{visibility:hidden!important;height:0!important;min-he
 <main id="main">
   <div class="col"><form class="pane" id="pane" novalidate></form></div>
 </main>
+<input id="kbkeep" type="text" tabindex="-1" aria-hidden="true" autocomplete="off" autocorrect="off" spellcheck="false">
 <div class="foot">
   <div class="navrow" id="nav"></div>
   <div class="lrow" id="legal"></div>
@@ -858,7 +860,7 @@ function oneLine(){
   }
   for(const g of [document.querySelector('#pane .form6'),...document.querySelectorAll('#pane .choices.two')].filter(Boolean)){const sp=[...g.querySelectorAll(g.matches('.form6')?'.row3 .ch>span:last-child':'.ch>span:last-child')],m=Math.min(...sp.map(e=>parseFloat(getComputedStyle(e).fontSize)));sp.forEach(e=>e.style.setProperty('font-size',m+'px','important'))}
 }
-const editing=()=>{const a=document.activeElement;return !!a&&a.matches('input:not([type=radio]):not([type=checkbox]),textarea')};
+const editing=()=>{const a=document.activeElement;return !!a&&a.id!=='kbkeep'&&a.matches('input:not([type=radio]):not([type=checkbox]),textarea')};
 function fit(){
   oneLine();setTimeout(moreHint,0);
   const main=$('#main'),col=$('.col');if(!main||!col)return;
@@ -914,6 +916,10 @@ const busyBtn=label=>{const b=$('#cont');b.setAttribute('aria-disabled','true');
 let zipBusy=false;
 function zipStat(html,cls){const b=$('#zipStat');if(!b)return;b.className='zipstat'+(cls?' '+cls:'');b.innerHTML=html;fit();
   if(cls&&cls.includes('zbad')){const f=$('#zip');if(f){f.setAttribute('aria-invalid','true');f.closest('.f')?.classList.remove('shk');void f.offsetWidth;f.closest('.f')?.classList.add('shk')}}}
+/* Phones open the keyboard by themselves only right after a tap. The ZIP check takes a moment, so before the
+   contact step replaces the ZIP box, the cursor moves to a hidden box: the keyboard stays open, and go() then
+   moves the cursor to First Name with the keyboard still up. */
+function keepKeyboard(){const a=document.activeElement,k=$('#kbkeep');if(k&&a&&a.id==='zip')k.focus({preventScroll:true})}
 function zipClear(){const b=$('#zipStat');if(b&&b.innerHTML&&!zipBusy){b.className='zipstat';b.innerHTML=''}const f=$('#zip');if(f&&!zipBusy){f.removeAttribute('aria-invalid');f.closest('.f')?.classList.remove('shk')}
   if(S.zipAck!==S.zip){S.zipSt=null;const n=$('#nav');if(n&&n.innerHTML&&STEPS[S.i]==='zip')n.innerHTML=''}}
 async function zipRun(fromEnter){
@@ -928,7 +934,7 @@ async function zipRun(fromEnter){
   if(S.zipSt==='in'){ /* a visible "yes": green tick + message, then the next step slides in */
     zipBusy=true;zipStat(`<span class="zok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>${t('zipOk')}</span>`,'zgood');
     $('#zip')?.closest('.f')?.classList.add('zokf');live(t('zipOk'));
-    await wait(1100);zipBusy=false;if(STEPS[S.i]==='zip'&&S.zip===z)go(S.i+1);return}
+    await wait(1100);zipBusy=false;if(STEPS[S.i]==='zip'&&S.zip===z){keepKeyboard();go(S.i+1)}return}
   zipStat(`<p class="zerr">${t('zipOutH')}</p><p class="zs">${t('zipOutS')}</p>`,'zbad zout');live(t('zipOutH')+' '+t('zipOutS'));
 }
 async function next(){
