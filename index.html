@@ -440,7 +440,7 @@ main::-webkit-scrollbar{display:none}
 .form6 .grp+.grp{margin-top:var(--sec)!important}
 .form6 .grp>.gh{position:static;transform:none;background:none;padding:0;margin:0 0 var(--gap)!important;font-size:.9375rem!important;line-height:1.25;color:var(--ink);font-weight:700;text-align:center}
 .form6 .grp.bad>.gh,.form6 .bad>.gh{color:var(--err)}
-.tcpa{margin:var(--sec) 2px 0!important}
+.tcpa{margin:28px 2px 0!important;line-height:1.5!important}
 #pane h1.solo{margin-bottom:16px!important}
 /* thank-you page */
 .thx .okmark.sm{margin-bottom:10px!important}
@@ -465,6 +465,84 @@ main::-webkit-scrollbar{display:none}
 .col{padding-inline:calc(max(var(--g),calc((100vw - var(--w))/2)) / var(--z,1))!important}
 /* equal space above and below the content: no leftover margin under the last item */
 #pane .q>:last-child,#pane .q>:last-child>:last-child,#pane .done>:last-child{margin-bottom:0!important}
+/* ---- review round 3 ---- */
+/* content placement (centred, equal gaps) is set in fit() */
+.col{margin-block:0 auto!important}
+/* single choice everywhere: no checkbox, no tick. A picked button only changes colour */
+.ch .mk,.tile .mk{display:none!important}
+.ch:has(input:checked)>span::before{content:none!important}
+/* thank-you: next-step sentence under the sub line; no steps list, no FAQ */
+.thx .nxl{margin:-6px 0 18px;color:var(--ink);font-weight:600;font-size:1rem;line-height:1.45}
+.thx .nxl p{margin:0}
+.thx .nxl .one>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:clip;min-width:0}
+.thx .more{border-top:0!important;margin-top:14px!important;padding-top:0!important}
+/* thank-you footer: Your details on the left, Privacy Policy on the right, like the header */
+#legal{justify-content:center!important;align-items:center;font-size:.8125rem}
+#legal a{color:#6b7684!important;font-weight:400!important}
+.thx .detlink{margin:14px 0 0;text-align:center}
+.callcta{flex-wrap:nowrap!important}.callcta>span:not(.wdot){white-space:nowrap;overflow:hidden;min-width:0;display:block}.callcta svg,.callcta .wdot{flex:none}
+.col{padding-bottom:0!important} /* the gap under the content is set in fit(), equal to the gap above */
+body:has(#pane .thx) #prog{visibility:hidden!important;height:0!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important} /* no progress row on Thank You, so its space can be shared evenly */
+.thx .detlink .lnk{min-height:0;padding:4px 6px;font-size:.9375rem;font-weight:600;color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+#legal .lnk{min-height:0;line-height:1.4;padding:0;color:var(--mut)!important;font-weight:500!important;font-size:inherit!important;text-decoration:underline;text-underline-offset:2px}
+.foot:has(#nav:empty){padding-block:14px!important}
+/* ZIP check */
+.zipstat{min-height:4.4em;margin-top:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.zipstat.zbusy{flex-direction:row;gap:10px;color:var(--mut);font-weight:600;font-size:.9375rem}
+.spin.dark{width:20px;height:20px;border:2.5px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:sp .8s linear infinite;display:inline-block;flex:none}
+.zipstat .zerr{margin:0;color:#b42318;font-weight:600;font-size:.9375rem}
+.zipstat .zerr::before{content:"!";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#c2412d;color:#fff;font-size:.75rem;font-weight:800;margin-right:7px;vertical-align:1px}
+.zipstat .zs{margin:0;font-size:.875rem;color:var(--mut);line-height:1.45}
+.shk{animation:shake .45s ease-out 1}
+.zipstat.zgood{flex-direction:row;gap:10px;color:#1d6b3c;font-weight:700;font-size:1rem;animation:zfade .3s ease-out}
+.zok{width:28px;height:28px;border-radius:50%;background:#1d6b3c;color:#fff;display:grid;place-items:center;flex:none;animation:zpop .45s cubic-bezier(.3,1.5,.5,1)}
+.zok svg{width:17px;height:17px;stroke-dasharray:24;stroke-dashoffset:24;animation:zdraw .35s .15s ease-out forwards}
+.zokf input{outline-color:#1d6b3c!important;border-color:#1d6b3c!important;box-shadow:0 0 0 3px rgb(29 107 60/.18)!important;transition:border-color .25s,box-shadow .25s}
+@keyframes zpop{from{transform:scale(.3);opacity:0}}
+@keyframes zdraw{to{stroke-dashoffset:0}}
+@keyframes zfade{from{opacity:0;transform:translateY(4px)}}
+/* thank-you FAQ: small and folded */
+.thx .faq{margin-top:22px;text-align:left}
+.thx .faq h2{font-size:1rem;font-weight:800;margin:0 0 6px;text-align:center}
+.thx .faq details{border-top:1px solid var(--line)}
+.thx .faq details:last-child{border-bottom:1px solid var(--line)}
+.thx .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 2px;font-weight:600;font-size:.9375rem;min-height:44px}
+.thx .faq summary::-webkit-details-marker{display:none}
+.thx .faq summary::after{content:"+";font-weight:700;color:var(--brand);font-size:1.2rem}
+.thx .faq details[open] summary::after{content:"\2212"}
+.thx .faq details p{margin:0 2px 12px;color:var(--mut);font-size:.9rem;line-height:1.45}
+.foot{border-top:0!important;box-shadow:none!important} /* no line above the footer */
+.form6 .row2 .f{margin-bottom:0!important} /* same 8px gap between every contact box */
+/* footer only when the step has a button */
+/* step 1: one choice, no checkboxes */
+.tile .mk{display:none!important}
+/* missing answer: keep the nudge, drop the red */
+.btn.pri.bad{background:var(--brand)!important}
+.bad .ch,.bad .tile,.bad.ch{border-color:var(--brand)!important;background:#fff!important;animation:nudgeB .9s ease-out 1}
+@keyframes nudgeB{0%{box-shadow:0 0 0 0 rgb(31 78 121/.35)}100%{box-shadow:0 0 0 8px rgb(31 78 121/0)}}
+[aria-invalid=true]{background:#fff!important;border-color:#d08b82!important}
+.form6 .f.bad>label,.form6 .f:has([aria-invalid=true])>label{color:var(--mut)!important}
+.sub.errline{color:var(--ink)!important;font-weight:600}
+.sub.errline svg{color:#c0574a}
+/* contact method / best time: plain one-per-row choices like the other steps */
+.askmail{margin-top:var(--gap)}
+/* thank-you: what happens next + questions, below the call button */
+.thx .more{text-align:left;margin-top:28px;border-top:1px solid var(--line);padding-top:20px}
+.thx .more h2{font-size:1.0625rem;font-weight:800;margin:0 0 10px;text-align:center}
+.nx ol{margin:0 0 22px;padding:0;list-style:none;counter-reset:nx;display:grid;gap:10px}
+.nx li{counter-increment:nx;position:relative;padding-left:36px;font-size:.9375rem;line-height:1.4}
+.nx li::before{content:counter(nx);position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;background:var(--tint);color:var(--brand);font-weight:800;font-size:.8125rem;display:grid;place-items:center}
+.faq details{border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff}
+.faq summary{cursor:pointer;list-style:none;padding:12px 40px 12px 14px;font-weight:700;font-size:.9375rem;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:1.25rem;color:var(--brand);font-weight:700}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0;padding:0 14px 12px;font-size:.9375rem;color:var(--mut);line-height:1.45}
+.endlinks{display:flex;justify-content:space-between;margin:18px 0 6px;font-size:.875rem}
+.endlinks .lnk,.endlinks a{color:var(--mut);font-weight:500;text-decoration:underline;text-underline-offset:2px;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.dlg .proto{font-size:.875rem;color:var(--mut)}
+.prow{min-height:44px} /* same height with or without the Back link */
+.endlinks{align-items:center}.endlinks .lnk,.endlinks a{line-height:1.4;min-height:0}
 </style>
 </head>
 <body>
@@ -481,9 +559,9 @@ main::-webkit-scrollbar{display:none}
 </main>
 <div class="foot">
   <div class="navrow" id="nav"></div>
-  <div class="lrow"><a href="#privacy" data-act="privacy" data-t="privacy">Privacy Policy</a><a href="#details" data-act="details" class="detl" data-t="yourDetails" hidden>Your details</a><span data-t="protoS">Prototype: nothing is sent.</span></div>
+  <div class="lrow" id="legal"></div>
 </div>
-<dialog id="priv" aria-labelledby="privh"><div class="dlg"><h2 id="privh" data-t="privacy">Privacy Policy</h2><p data-t="privP1"></p><p data-t="privP2"></p><button type="button" class="btn pri" data-act="closePriv" data-t="close">Close</button></div></dialog>
+<dialog id="priv" aria-labelledby="privh"><div class="dlg"><h2 id="privh" data-t="privacy">Privacy Policy</h2><p data-t="privP1"></p><p data-t="privP2"></p><p class="proto" data-t="protoS"></p><button type="button" class="btn pri" data-act="closePriv" data-t="close">Close</button></div></dialog>
 <dialog id="detD" aria-labelledby="detH"><div class="dlg"><h2 id="detH"></h2><dl class="sumdl" id="detL"></dl><button type="button" class="btn pri" data-act="closeDet" id="detC"></button></div></dialog>
 <div class="vh" id="live" aria-live="polite"></div>
 <script>
@@ -509,27 +587,28 @@ full:'<path d="M5 22 24 7l19 15M9 19v21h30V19M20 40V30h8v10M13 24h5v5h-5zM30 24h
 other:'<path d="M11 37l2-9L31 10l7 7-18 18zM26 15l7 7M7 43h34"/>'};
 
 /* The six steps and their options. Edit labels in T below. */
-const STEPS=['type','details','zip','time','contact']; /* no budget question anywhere (manager review) */
+const STEPS=['type','details','time','zip','contact','method','when']; /* buttons first, then typing; contact by + best time come after the lead is sent. No budget. */
+const LEADAT=STEPS.indexOf('contact');
 const TYPES=['kitchen','bath','addition','adu','full','other'];
 const DETAIL={kitchen:['full','partial','unsure'],bath:['full','partial','unsure'],addition:['bedroom','living','unsure'],adu:['guest','rental','unsure'],full:['entire','some','unsure']}; /* "other" gets a short text box */
 const TIME=['asap','m1','m3','m6','explore'];
-const METH=['phone','text','email'],WHEN=['morning','afternoon','evening'];
+const METH=['phone','text','email'],WHEN=['morning','afternoon','evening','any'];
 
 const T={en:{
 ph:'Placeholder',sizeLg:'Larger text',langOther:'Español',stepOf:'Step {n} of {m}',back:'Back',cont:'Continue',submit:'Submit Request',sending:'Sending…',checking:'Checking…',optional:'Optional',
 q1:"What's your project?",q1h:"We'll match you with the right contractor.",
 't.kitchen':'Kitchen','t.bath':'Bathroom','t.addition':'Home Addition','t.adu':'ADU','t.full':'Full Renovation','t.other':'Other',
-q2:'Project details',q2h:'Choose one.',q2hm:'Choose one for each.',q2part:'Part {n} of {m}: choose one for each.',pick1:'Choose one.',
+q2:'Project details',q2h:'So we can send the right specialist.',q2hm:'So we can send the right specialist for each.',q2part:'Part {n} of {m}: so we send the right specialists.',pick1:'Choose one.',
 'o.full':'Full Remodel','o.partial':'Partial Remodel','o.bedroom':'Bedroom','o.living':'Living Space','o.other':'Other','o.guest':'Guest House','o.rental':'Rental Unit','o.entire':'Entire Home','o.some':'Some Rooms','o.unsure':'Not Sure',
 descL:'Describe it briefly',
-q3:'Where is the project?',q3h:'Enter a 5-digit ZIP code.',zipL:'ZIP Code',zipOut:'We may not serve this area yet.',
+q3:'Where is the project?',q3h:"We'll use this to find professional contractors in your area.",zipL:'ZIP Code',zipOut:'We may not serve this area yet.',zipChecking:'Checking service availability in your area…',zipOutH:'We’re Sorry, We’re Not in Your Area',zipOutS:'Our services are currently available only in the Los Angeles area. We appreciate your interest!',errZip5:'Please enter a valid 5-digit ZIP Code.',zipOk:'Great news! We work in your area.',
 q5:'When to start?','tm.asap':'ASAP','tm.m1':'1–3 Months','tm.m3':'3–6 Months','tm.m6':'6+ Months','tm.explore':'Just Exploring',
-q6:'Your contact info',first:'First Name',last:'Last Name',phone:'Phone',email:'Email',methodQ:'Contact by','m.phone':'Phone','m.text':'Text','m.email':'Email',whenQ:'Best time (optional)','w.morning':'Morning','w.afternoon':'Afternoon','w.evening':'Evening',
+q6:'Your contact info',first:'First Name',last:'Last Name',phone:'Phone',email:'Email',methodQ:'How should we contact you?','m.phone':'Phone','m.text':'Text','m.email':'Email',whenQ:'When is best to reach you?','w.morning':'Morning','w.afternoon':'Afternoon','w.evening':'Evening',
 consent:'I agree to be contacted.',
 /* TCPA consent text. PLACEHOLDER: the company's legal team must approve the final wording and company name. */
-tcpa:'By tapping <b>Submit Request</b>, I agree that Construction and its partners may call or text me at the number above about my project, including with automated technology. Consent is not a condition of purchase. Msg & data rates may apply. Reply STOP to opt out. <a href="#privacy" data-act="privacy">Privacy Policy</a>',
+tcpa:'By tapping <b>Submit Request</b>, I agree that Construction and its partners may call or text me at the number above about my project, including with automated technology. Consent is not a condition of purchase. Msg & data rates may apply. Reply STOP to opt out.',
 callNow:'Call now',liveAgent:'A specialist is ready to take your call',before:'Before',after:'After',baL:'Compare before and after',
-okT:'Thank You!',okP1:'Your request has been submitted.',okP2:'Our team will be in touch soon.',yourDetails:'Your details',
+q5h:'So contractors can plan around your schedule.',q6h:'Your contractor will use this to reach you.',methodH:"We'll reach you the way you prefer.",whenH:"We'll call at a time that suits you.",'w.any':'Any time',nxH:'What happens next',nx1:'A contractor will reach out to you soon. Keep your phone nearby!',nx2:'You talk about your project and set a time for an estimate.',nx3:'You decide if you want to go ahead. There is no obligation.',faqH:'Questions',fq1:'When will I hear from you?',fa1:'Usually within one business day, at the time you chose.',fq2:'Does it cost anything?',fa2:'No. Asking for a call and an estimate is free, with no obligation.',fq3:'Who will contact me?',fa3:'A contractor who works in your area and does {x} projects.',fq4:'Can I change my details?',fa4:'Yes. Tell your contractor when they call, or call us at {n}.',okT:'Thank You!',okP1:'Your request has been submitted.',okP2:'Our team will be in touch soon.',yourDetails:'Your details',
 's.type':'Project','s.details':'Details','s.zip':'ZIP Code','s.time':'Start','s.name':'Name','s.phone':'Phone','s.email':'Email','s.method':'Contact by','s.when':'Best time',
 errType:'Please choose a project.',errMany:'Please complete the fields in red.',errChoose:'Please choose an option.',errDesc:'Please describe your project.',errZip:'Please enter a 5-digit ZIP.',errFirst:'Please enter your first name.',errLast:'Please enter your last name.',errPhone:'Please enter a 10-digit phone.',errEmail:'Please enter a valid email.',errMethod:'Please choose how to contact you.',errConsent:'Please check the box to agree.',
 privacy:'Privacy Policy',licV:'License no. 000000 (placeholder)',protoS:'Prototype: nothing is sent.',
@@ -538,16 +617,16 @@ privP1:"Placeholder text. The company's legal team must write and approve the fi
 ph:'Provisional',sizeLg:'Texto más grande',langOther:'English',stepOf:'Paso {n} de {m}',back:'Atrás',cont:'Continuar',submit:'Enviar solicitud',sending:'Enviando…',checking:'Verificando…',optional:'Opcional',
 q1:'¿Cuál es su proyecto?',q1h:'Le conectamos con el contratista ideal.',
 't.kitchen':'Cocina','t.bath':'Baño','t.addition':'Ampliación','t.adu':'ADU','t.full':'Renovación total','t.other':'Otro',
-q2:'Detalles del proyecto',q2h:'Elija una.',q2hm:'Elija una para cada uno.',q2part:'Parte {n} de {m}: elija una para cada uno.',pick1:'Elija una.',
+q2:'Detalles del proyecto',q2h:'Así enviamos al especialista adecuado.',q2hm:'Así enviamos al especialista adecuado para cada uno.',q2part:'Parte {n} de {m}: así enviamos a los especialistas adecuados.',pick1:'Elija una.',
 'o.full':'Completa','o.partial':'Parcial','o.bedroom':'Dormitorio','o.living':'Sala de estar','o.other':'Otro','o.guest':'Casa de huéspedes','o.rental':'Unidad de alquiler','o.entire':'Toda la casa','o.some':'Algunas áreas','o.unsure':'No sé',
 descL:'Descríbalo brevemente',
-q3:'¿Dónde es el proyecto?',q3h:'Escriba 5 dígitos.',zipL:'Código postal',zipOut:'Puede que no cubramos esta zona.',
+q3:'¿Dónde es el proyecto?',q3h:'Lo usaremos para encontrar contratistas profesionales en su zona.',zipL:'Código postal',zipOut:'Puede que no cubramos esta zona.',zipChecking:'Verificando el servicio en su zona…',zipOutH:'Lo sentimos, no llegamos a su zona',zipOutS:'Por ahora solo damos servicio en el área de Los Ángeles. ¡Gracias por su interés!',errZip5:'Escriba un código postal válido de 5 dígitos.',zipOk:'¡Buenas noticias! Trabajamos en su zona.',
 q5:'¿Cuándo empezar?','tm.asap':'Lo antes posible','tm.m1':'1–3 meses','tm.m3':'3–6 meses','tm.m6':'Más de 6 meses','tm.explore':'Solo explorando',
-q6:'Sus datos de contacto',first:'Nombre',last:'Apellido',phone:'Teléfono',email:'Correo',methodQ:'Contactar por','m.phone':'Llamada','m.text':'Texto','m.email':'Correo',whenQ:'Mejor horario (opcional)','w.morning':'Mañana','w.afternoon':'Tarde','w.evening':'Noche',
+q6:'Sus datos de contacto',first:'Nombre',last:'Apellido',phone:'Teléfono',email:'Correo',methodQ:'¿Cómo prefiere que le contactemos?','m.phone':'Llamada','m.text':'Texto','m.email':'Correo',whenQ:'¿Cuándo es mejor contactarle?','w.morning':'Mañana','w.afternoon':'Tarde','w.evening':'Noche',
 consent:'Acepto que me contacten.',
-tcpa:'Al tocar <b>Enviar solicitud</b>, acepto que Construction y sus socios me llamen o envíen mensajes de texto al número indicado sobre mi proyecto, incluso con tecnología automatizada. El consentimiento no es condición de compra. Pueden aplicarse tarifas de mensajes y datos. Responda STOP para cancelar. <a href="#privacy" data-act="privacy">Política de privacidad</a>',
+tcpa:'Al tocar <b>Enviar solicitud</b>, acepto que Construction y sus socios me llamen o envíen mensajes de texto al número indicado sobre mi proyecto, incluso con tecnología automatizada. El consentimiento no es condición de compra. Pueden aplicarse tarifas de mensajes y datos. Responda STOP para cancelar.',
 callNow:'Llamar ahora',liveAgent:'Un especialista está listo para atenderle',before:'Antes',after:'Después',baL:'Comparar antes y después',
-okT:'¡Gracias!',okP1:'Su solicitud fue enviada.',okP2:'Nuestro equipo se comunicará con usted pronto.',yourDetails:'Sus datos',
+q5h:'Así los contratistas se ajustan a su agenda.',q6h:'Su contratista lo usará para contactarle.',methodH:'Le contactaremos como usted prefiera.',whenH:'Le llamaremos cuando le convenga.','w.any':'Cualquier hora',nxH:'Próximos pasos',nx1:'Un contratista le contactará pronto. ¡Tenga su teléfono a mano!',nx2:'Hablan de su proyecto y acuerdan una hora para el estimado.',nx3:'Usted decide si sigue adelante. Sin compromiso.',faqH:'Preguntas',fq1:'¿Cuándo me contactarán?',fa1:'Normalmente en un día hábil, en el horario que eligió.',fq2:'¿Tiene algún costo?',fa2:'No. Pedir una llamada y un estimado es gratis y sin compromiso.',fq3:'¿Quién me contactará?',fa3:'Un contratista que trabaja en su zona y hace proyectos de {x}.',fq4:'¿Puedo cambiar mis datos?',fa4:'Sí. Dígaselo a su contratista cuando llame, o llámenos al {n}.',okT:'¡Gracias!',okP1:'Su solicitud fue enviada.',okP2:'Nuestro equipo se comunicará con usted pronto.',yourDetails:'Sus datos',
 's.type':'Proyecto','s.details':'Detalles','s.zip':'Código postal','s.time':'Inicio','s.name':'Nombre','s.phone':'Teléfono','s.email':'Correo','s.method':'Contacto por','s.when':'Mejor horario',
 errType:'Elija un proyecto.',errMany:'Complete los campos en rojo.',errChoose:'Elija una opción.',errDesc:'Describa su proyecto.',errZip:'Escriba 5 dígitos.',errFirst:'Escriba su nombre.',errLast:'Escriba su apellido.',errPhone:'Escriba 10 dígitos.',errEmail:'Escriba un correo válido.',errMethod:'Elija cómo contactarle.',errConsent:'Marque la casilla.',
 privacy:'Política de privacidad',licV:'Licencia n.º 000000 (provisional)',protoS:'Prototipo: no se envía nada.',
@@ -560,7 +639,14 @@ const isTest=v=>TEST&&String(v||'').trim().toLowerCase()==='test';
 /* removes the sample answers an earlier test build saved in this browser */
 const OLDV={zip:'90210',first:'Test',last:'Test',phone:'(555) 010-0123',email:'test@test.com'};
 const fillTest=()=>{if(S.first==='Test'&&S.last==='Test'&&S.email==='test@test.com')for(const k in OLDV)if(S[k]===OLDV[k])S[k]=''};
-const DEF=()=>({i:0,far:0,dp:0,lang:'en',size:'md',types:[],det:{},desc:'',zip:'',zipSt:null,zipAck:'',time:null,first:'',last:'',phone:'',email:'',method:'phone',when:null,consent:false,done:null,after:null});
+/* Service area (demo): ZIP codes of the City of Los Angeles.
+   Source: City of Los Angeles open data "Zip Codes within the City of Los Angeles" (data.lacity.org/d/hfdw-5uq2,
+   same list as the city's ArcGIS layer City_of_Los_Angeles_Zip_Codes), downloaded 2026-12-11: 160 ZIP codes.
+   Removed: 30 ZIP codes whose part inside the city is only a sliver of the border (area under 30,000 in the
+   dataset's shape__area), all of them neighbouring cities: Burbank, Glendale, Santa Monica, Beverly Hills,
+   Inglewood, Long Beach and others. To update: edit this list. */
+const LA_ZIPS=new Set('90001 90002 90003 90004 90005 90006 90007 90008 90010 90011 90012 90013 90014 90015 90016 90017 90018 90019 90020 90021 90023 90024 90025 90026 90027 90028 90029 90031 90032 90033 90034 90035 90036 90037 90038 90039 90041 90042 90043 90044 90045 90046 90047 90048 90049 90056 90057 90058 90059 90061 90062 90063 90064 90065 90066 90067 90068 90069 90071 90077 90079 90089 90090 90094 90095 90210 90230 90232 90245 90247 90248 90272 90290 90291 90292 90293 90402 90405 90501 90502 90710 90717 90731 90732 90744 90810 90813 91040 91042 91105 91214 91303 91304 91306 91307 91311 91316 91324 91325 91326 91330 91331 91335 91340 91342 91343 91344 91345 91352 91356 91364 91367 91371 91401 91402 91403 91405 91406 91411 91423 91436 91504 91505 91601 91602 91604 91605 91606 91607 91608'.split(' '));
+const DEF=()=>({sent:null,askEmail:false,i:0,far:0,dp:0,lang:'en',size:'md',types:[],det:{},desc:'',zip:'',zipSt:null,zipAck:'',time:null,first:'',last:'',phone:'',email:'',method:null,when:null,consent:false,done:null,after:null});
 let S=DEF(),errs=[],busy=false;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -576,8 +662,9 @@ const fmtPhone=v=>{const d=digits(v);return d.length===10?`(${d.slice(0,3)}) ${d
 const liveDigits=v=>v.replace(/\D/g,'').replace(/^1+/,'').slice(0,10); /* a leading 1 is the US country code, never part of the number */
 const livePhone=v=>{const d=liveDigits(v);if(!d)return '';if(d.length<=3)return '('+d;if(d.length<=6)return `(${d.slice(0,3)}) ${d.slice(3)}`;return `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`};
 const liveEmail=v=>{let x=v.replace(/[^A-Za-z0-9._%+\-@']/g,'');const i=x.indexOf('@');if(i>=0)x=x.slice(0,i+1)+x.slice(i+1).replace(/@/g,'');return x.slice(0,254)};
-const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
-const needEmail=()=>S.method==='email';
+const emailOk=v=>/^[A-Za-z0-9._%+'\-]+@([A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/.test(v.trim());
+const needEmail=()=>false; /* phone is always required on the contact step; email only if they later choose Email */
+const emailMissing=()=>S.method==='email'&&!emailOk(S.email||'')&&!isTest(S.email||'');
 
 /* ---------- pieces ---------- */
 const slot=id=>`<p class="err" id="${id}-err" hidden></p>`;
@@ -604,16 +691,16 @@ function screen(id){
       return `<fieldset class="grp" aria-labelledby="${many?'gh-'+ty:'sh'}">${lab}${list('d_'+ty,'radio',opts.map(v=>[v,t('o.'+v)]),S.det[ty],'')}</fieldset>`;
     }).join('');
   }
-  if(id==='zip'){const out=S.zipSt==='out'&&S.zipAck===S.zip;return head(t('q3'),out?t('zipOut'):t('q3h'),out?'warnline':'')+field('zip',t('zipL'),{val:S.zip,attrs:'inputmode="numeric" autocomplete="postal-code" maxlength="5" class="zipin"'})}
-  if(id==='time')return head(t('q5'),t('pick1'))+`<fieldset aria-labelledby="sh">${list('time','radio',TIME.map(v=>[v,t('tm.'+v)]),S.time)}</fieldset>`;
-  if(id==='contact')return `<h1 tabindex="-1" id="sh" class="solo"><span>${t('q6')}</span></h1>`+`<div class="form6">
-    <div class="row2">${field('first',t('first'),{val:S.first,attrs:'autocomplete="given-name" maxlength="40"'})}${field('last',t('last'),{val:S.last,attrs:'autocomplete="family-name" maxlength="40"'})}</div>
-    ${field('phone',t('phone'),{type:'tel',val:S.phone,opt:needEmail(),attrs:'autocomplete="tel" inputmode="tel"'})}
-    ${field('email',t('email'),{type:'email',val:S.email,opt:!needEmail(),attrs:'autocomplete="email" spellcheck="false" autocapitalize="off" maxlength="254"'})}
-    <fieldset class="grp" aria-labelledby="mq"><h2 class="gh" id="mq">${t('methodQ')}</h2>${list('method','radio',METH.map(v=>[v,t('m.'+v)]),S.method,'row3 seg',SM)}</fieldset>
-    <fieldset class="grp" aria-labelledby="wq"><h2 class="gh" id="wq">${t('whenQ')}</h2>${list('when','radio',WHEN.map(v=>[v,t('w.'+v)]),S.when,'row3 seg')}</fieldset>
-    <p class="tcpa" id="tcpa">${t('tcpa')}</p>
+  if(id==='zip')return head(t('q3'),t('q3h'))+field('zip',t('zipL'),{val:S.zip,attrs:'inputmode="numeric" pattern="[0-9]*" autocomplete="postal-code" maxlength="5" enterkeyhint="go" class="zipin"'})+`<div class="zipstat" id="zipStat" role="status" aria-live="polite"></div>`;
+  if(id==='time')return head(t('q5'),t('q5h'))+`<fieldset aria-labelledby="sh">${list('time','radio',TIME.map(v=>[v,t('tm.'+v)]),S.time)}</fieldset>`;
+  if(id==='contact')return head(t('q6'),t('q6h'))+`<div class="form6">
+    <div class="row2">${field('first',t('first'),{val:S.first,attrs:'autocomplete="given-name" autocapitalize="words" enterkeyhint="next" maxlength="40"'})}${field('last',t('last'),{val:S.last,attrs:'autocomplete="family-name" autocapitalize="words" enterkeyhint="next" maxlength="40"'})}</div>
+    ${field('phone',t('phone'),{type:'tel',val:S.phone,attrs:'autocomplete="tel" inputmode="tel" enterkeyhint="next"'})}
+    ${field('email',t('email'),{type:'email',val:S.email,opt:true,attrs:'autocomplete="email" inputmode="email" enterkeyhint="send" spellcheck="false" autocapitalize="off" maxlength="254"'})}
   </div>`;
+  if(id==='method')return head(t('methodQ'),t('methodH'))+`<fieldset aria-labelledby="sh">${list('method','radio',METH.map(v=>[v,t('m.'+v)]),S.method,'',SM)}</fieldset>`+
+    (S.method==='email'&&(emailMissing()||S.askEmail)?`<div class="form6 askmail">${field('email',t('email'),{type:'email',val:S.email,attrs:'autocomplete="email" spellcheck="false" autocapitalize="off" maxlength="254"'})}</div>`:'');
+  if(id==='when')return head(t('whenQ'),t('whenH'))+`<fieldset aria-labelledby="sh">${list('when','radio',WHEN.map(v=>[v,t('w.'+v)]),S.when)}</fieldset>`;
   return '';
 }
 function rows(tr=t){
@@ -653,11 +740,13 @@ function baArt(ty,side){
 function doneHTML(){
   const ty=S.types[0]||'other';
   return `<div class="done q thx"><div class="okmark sm">${CHECK}</div><h1 tabindex="-1" id="sh"><span>${t('okT')}</span></h1><p class="sub one"><span>${t('okP1')}</span></p>
+  <div class="nxl">${t('nx1').split(/(?<=[.!?])\s+/).map(x=>`<p class="one"><span>${x}</span></p>`).join('')}</div>
   <div class="ba" style="--pos:50%"><div class="ba-img">${baArt(ty,'after')}</div><div class="ba-img ba-before">${baArt(ty,'before')}</div>
     <span class="ba-tag l">${t('before')}</span><span class="ba-tag r">${t('after')}</span><span class="ba-line" aria-hidden="true"><i></i></span>
     <input type="range" class="ba-range" min="0" max="100" value="50" aria-label="${t('baL')}"></div>
   <p class="agent" id="agent"><span>${t('liveAgent')}</span></p>
   <a class="btn pri callcta" href="tel:${CALL_TEL}"><span class="wdot" aria-hidden="true"></span>${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'}<span>${t('callNow')} ${CALL_NUM}</span></a>
+  <p class="detlink"><button type="button" class="lnk" data-act="details">${t('yourDetails')}</button></p>
 </div>`;
 }
 
@@ -669,7 +758,7 @@ function vField(id){
   if(id==='first')return v?null:'errFirst';
   if(id==='last')return v?null:'errLast';
   if(id==='phone')return !v?(needEmail()?null:'errPhone'):/^[2-9]\d{9}$/.test(digits(v))?null:'errPhone';
-  if(id==='email')return !v?(needEmail()?'errEmail':null):emailOk(v)?null:'errEmail';
+  if(id==='email')return !v?(S.method==='email'&&STEPS[S.i]==='method'?'errEmail':null):emailOk(v)?null:'errEmail';
   if(id==='desc')return v.length>=3?null:'errDesc';
   return null;
 }
@@ -679,7 +768,9 @@ function validate(id){
   if(id==='details')for(const ty of pageTypes()){if(ty==='other'){const k=vField('desc');if(k)add('desc',k)}else if(!S.det[ty])add('d_'+ty,'errChoose',`d_${ty}-${DETAIL[ty][0]}`)}
   if(id==='zip'){const k=vField('zip');if(k)add('zip',k)}
   if(id==='time'&&!S.time)add('time','errChoose','time-asap');
-  if(id==='contact'){for(const f of['first','last','phone','email']){const k=vField(f);if(k)add(f,k)}if(!S.method)add('method','errMethod','method-phone')}
+  if(id==='contact'){for(const f of['first','last','phone','email']){const k=vField(f);if(k)add(f,k)}}
+  if(id==='method'){if(!S.method)add('method','errMethod','method-phone');else if(emailMissing())add('email','errEmail')}
+  if(id==='when'&&!S.when)add('when','errChoose','when-morning');
   return e;
 }
 function paintErrors(){
@@ -703,20 +794,22 @@ function statics(){
   document.documentElement.lang=S.lang;
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ta)));
   /* 4. phone number in the header only after the ZIP check passes */
-  const dl=$('.lrow .detl');if(dl)dl.hidden=!S.done;const pn=$('.lrow [data-t=protoS]');if(pn)pn.hidden=!!S.done;
   const call=$('.tb.call');if(call){const show=!!S.done||(S.i>STEPS.indexOf('zip')&&S.zipSt==='in');if(show&&call.hidden){call.style.animation='none';void call.offsetWidth;call.style.animation=''}call.hidden=!show}
 }
 function progHTML(){
   if(S.done)return '';
   const n=S.i+1;
-  const back=S.i>0?`<button type="button" class="lnk back" data-act="back">${ARR_L}<span>${t('back')}</span></button>`:'';
-  return `<div class="prow"><span class="pb">${back}</span><div class="segs">${STEPS.map((x,k)=>{const w=k<=S.i?100:0;
-    return k!==S.i&&k<=S.far?`<button type="button" class="${k>S.i?'ahead':''}" data-step="${k}" aria-label="${t('changeX',{x:t('stepOf',{n:k+1,m:STEPS.length})})}"><i style="width:${w}%"></i></button>`:`<span${k===S.i?' aria-current="step"':''}><i style="width:${w}%"></i></span>`}).join('')}</div><span class="pn" aria-hidden="true">${n}/${STEPS.length}</span><span class="vh">${t('stepOf',{n,m:STEPS.length})}</span></div>`;
+  const back=S.i>0&&!(S.sent&&S.i<=LEADAT+1)?`<button type="button" class="lnk back" data-act="back">${ARR_L}<span>${t('back')}</span></button>`:'';
+  return `<div class="prow"><span class="pb">${back}</span><div class="segs" style="--n:${STEPS.length}">${STEPS.map((x,k)=>{const w=k<=S.i?100:0;
+    return k!==S.i&&k<=S.far&&!(S.sent&&k<=LEADAT)?`<button type="button" class="${k>S.i?'ahead':''}" data-step="${k}" aria-label="${t('changeX',{x:t('stepOf',{n:k+1,m:STEPS.length})})}"><i style="width:${w}%"></i></button>`:`<span${k===S.i?' aria-current="step"':''}><i style="width:${w}%"></i></span>`}).join('')}</div><span class="pn" aria-hidden="true">${n}/${STEPS.length}</span><span class="vh">${t('stepOf',{n,m:STEPS.length})}</span></div>`;
 }
 function navHTML(){
   if(S.done)return '';
-  const last=S.i===STEPS.length-1,hide=STEPS[S.i]==='type'&&!S.types.length;
-  return `<button type="submit" form="pane" class="btn pri${hide?' hold':''}" id="cont"${hide?' tabindex="-1" aria-hidden="true"':''}>${last?t('submit'):t('cont')}${last?'':ARR_R}</button>`;
+  const id=STEPS[S.i];
+  if(id==='zip')return ''; /* the ZIP is checked by itself at 5 digits: no button */
+  if(id==='type'||id==='when'||id==='time'||(id==='details'&&!pageTypes().includes('other'))||(id==='method'&&!(S.method==='email'&&(emailMissing()||S.askEmail))))return '';
+  const last=id==='contact';
+  return `<button type="submit" form="pane" class="btn pri" id="cont">${last?t('submit'):t('cont')}${last?'':ARR_R}</button>`;
 }
 /* One button height per screen size, the same on every step.
    It is the largest height at which the fullest steps (1 and 6) fit without scrolling.
@@ -731,15 +824,15 @@ function sizeRows(){
      is scaled by one factor, so every gap, text and button keeps the same proportion on every step. */
   const ROW=60,root=document.documentElement.style;root.setProperty('--row',ROW+'px');
   for(const el of zoomEls()){el.style.zoom='';el.style.removeProperty('--z')}
-  const hb=$('#cont.hold');if(hb)hb.classList.remove('hold'); /* size as if the step-1 button were showing */
+  const nv=$('#nav'),tmp=nv&&!nv.children.length;if(tmp)nv.innerHTML='<button type="button" class="btn pri">&nbsp;</button>'; /* size as if every step had a button */
   const fixedH=innerHeight-main.clientHeight; /* header + progress + footer at full size */
-  if(hb)hb.classList.add('hold');
+  if(tmp)nv.innerHTML='';
   const box=document.createElement('div');box.className='col';box.setAttribute('aria-hidden','true');
   box.style.cssText=`position:absolute;left:-99999px;top:0;width:${col.getBoundingClientRect().width}px;visibility:hidden;pointer-events:none`;
   document.body.append(box);
   const html=id=>`<form class="pane"><div class="q">${screen(id)}</div></form>`;
   const keep={types:S.types,dp:S.dp,det:S.det},oldD=DPP;
-  const full=[html('type'),html('contact')];
+  const full=[html('type'),html('contact'),html('when')];
   S.types=['kitchen','bath'];S.det={};S.dp=0;DPP=2;const two=html('details');Object.assign(S,keep);
   const need=h=>{box.innerHTML=h;return box.scrollHeight};
   /* widths stay at the column width while the page scales, so measure at the scaled width and settle in a few rounds.
@@ -757,7 +850,7 @@ const zoomEls=()=>[$('.bar'),$('#prog'),$('.col'),$('.foot')].filter(Boolean);
    which works the same in Safari (iPhone), Chrome and Firefox. */
 const textW=el=>{const r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().width};
 function oneLine(){
-  for(const el of document.querySelectorAll('#pane h1>span,#pane .sub>span,#pane .ch>span:last-child,#pane .tile b,#pane .gh,.form6 .f>label,.lrow>*')){
+  for(const el of document.querySelectorAll('#pane h1>span,#pane .sub>span,#pane .nxl .one>span,#pane .callcta>span:not(.wdot),#pane .ch>span:last-child,#pane .tile b,#pane .gh,.form6 .f>label,.lrow>*')){
     el.style.removeProperty('font-size');
     let fs=parseFloat(getComputedStyle(el).fontSize),min=el.closest('h1')?18:11;
     const room=()=>{const b=el.getBoundingClientRect(),cs=getComputedStyle(el);return b.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)};
@@ -774,8 +867,25 @@ function fit(){
   /* same scale on every step of this screen size, the main button included */
   for(const el of zoomEls()){if(ZFIX<1){el.style.zoom=String(ZFIX);el.style.setProperty('--z',ZFIX)}else{el.style.zoom='';el.style.removeProperty('--z')}}
   /* thank-you: on a short screen only the picture gets a little narrower (still 4:3) so nothing scrolls */
-  const ba=$('#pane .ba');if(ba){ba.style.width='';const over=(Math.max(col.scrollHeight-col.clientHeight,main.scrollHeight-main.clientHeight))/(ZFIX||1);
-    if(over>0){const w=Math.max(160,ba.offsetWidth-Math.ceil(over*4/3)-2);ba.style.width=w+'px';ba.style.marginInline='auto'}}
+  /* the gap logo -> progress bar equals the gap progress bar -> headline (content starts at the top) */
+  const z=ZFIX||1,br=$('.bar .brand'),sg=$('#prog .segs'),h1=$('#sh'),done=$('#pane .done');
+  col.style.removeProperty('padding-top');
+  if(br&&h1){const g1=sg?sg.getBoundingClientRect().top-br.getBoundingClientRect().bottom:24*z;
+    let ref=sg?sg.getBoundingClientRect().bottom:br.getBoundingClientRect().bottom;const pane=$('#pane');
+    /* measured inside the pane, so the slide-in animation does not disturb it */
+    const tg=done?$('#pane .okmark'):h1,cs=getComputedStyle(h1),lead=done?0:Math.max(0,(parseFloat(cs.lineHeight)-parseFloat(cs.fontSize))/2)*z;
+    /* questions: centred between the progress bar and the footer (or the screen bottom), equal gap above and below.
+       thank-you page (it scrolls): starts at the top with the logo -> progress gap */
+    const tb=$('.bar .tb.call');if(done&&tb)ref=Math.max(ref,tb.getBoundingClientRect().bottom);
+    const q=$('#pane .q'),ft=$('.foot'),ftOn=ft&&getComputedStyle(ft).display!=='none';
+    /* thank-you: if the page is too tall, only the picture gets a little narrower (still 4:3), so everything fits with an even gap */
+    const ba=$('#pane .ba');if(done&&ba&&q){ba.style.width='';ba.style.marginInline='';const bot=ftOn?ft.getBoundingClientRect().top:main.getBoundingClientRect().bottom;
+      const h=q.getBoundingClientRect().bottom-tg.getBoundingClientRect().top,over=(h-(bot-ref-2*28*z))/z;
+      if(over>0){const w=Math.max(160,ba.offsetWidth-Math.ceil(over*4/3)-2);ba.style.width=w+'px';ba.style.marginInline='auto'}}
+    for(let k=0;k<2;k++){const inPane=tg.getBoundingClientRect().top-pane.getBoundingClientRect().top;let gap=g1;
+      if(q){const bot=ftOn?ft.getBoundingClientRect().top:main.getBoundingClientRect().bottom,
+        h=q.getBoundingClientRect().bottom-(tg.getBoundingClientRect().top+lead);gap=Math.max(12*z,(bot-ref-h)/2)}
+      col.style.setProperty('padding-top',Math.max(0,(gap-lead+ref-col.getBoundingClientRect().top-inPane)/z)+'px','important')}}
 }
 function render(dir){preloadBA();
   sizeRows();
@@ -787,6 +897,7 @@ function render(dir){preloadBA();
   p.classList.remove('in','back');
   if(dir&&!reduce()){void p.offsetWidth;p.classList.add(dir<0?'back':'in')}
   $('#nav').innerHTML=navHTML();
+  $('#legal').innerHTML=`<a href="#privacy" data-act="privacy">${t('privacy')}</a>`;
   if(errs.length)paintErrors();
   if(!dir&&active){const el=document.getElementById(active);if(el)el.focus({preventScroll:true})}
   fit();save();
@@ -795,34 +906,62 @@ function go(i,dir=1){
   if(STEPS[i]==='details')S.dp=i>S.i?0:detPages().length-1;
   S.i=i;S.far=Math.max(S.far,i);errs=[];render(dir);$('#main').scrollTop=0;
   const inp=$('#pane input[type=text],#pane input[type=tel],#pane input[type=email],#pane textarea');
-  if(inp&&matchMedia('(pointer:fine)').matches)inp.focus({preventScroll:true});else{const h=$('#sh');if(h)h.focus({preventScroll:true})}
+  if(inp)inp.focus({preventScroll:true});else{const h=$('#sh');if(h)h.focus({preventScroll:true})}
 }
 const busyBtn=label=>{const b=$('#cont');b.setAttribute('aria-disabled','true');b.innerHTML=`<span class="spin" aria-hidden="true"></span>${label}`};
 
+/* ZIP: checked once it has 5 digits; spinner + message; inside the area -> next step, outside -> sorry message */
+let zipBusy=false;
+function zipStat(html,cls){const b=$('#zipStat');if(!b)return;b.className='zipstat'+(cls?' '+cls:'');b.innerHTML=html;fit();
+  if(cls&&cls.includes('zbad')){const f=$('#zip');if(f){f.setAttribute('aria-invalid','true');f.closest('.f')?.classList.remove('shk');void f.offsetWidth;f.closest('.f')?.classList.add('shk')}}}
+function zipClear(){const b=$('#zipStat');if(b&&b.innerHTML&&!zipBusy){b.className='zipstat';b.innerHTML=''}const f=$('#zip');if(f&&!zipBusy){f.removeAttribute('aria-invalid');f.closest('.f')?.classList.remove('shk')}
+  if(S.zipAck!==S.zip){S.zipSt=null;const n=$('#nav');if(n&&n.innerHTML&&STEPS[S.i]==='zip')n.innerHTML=''}}
+async function zipRun(fromEnter){
+  if(zipBusy||STEPS[S.i]!=='zip')return;
+  const z=S.zip;
+  if(!(/^\d{5}$/.test(z)||isTest(z))){if(fromEnter){zipStat(`<p class="zerr">${t('errZip5')}</p>`,'zbad');live(t('errZip5'))}return}
+  zipBusy=true;zipStat(`<span class="spin dark" aria-hidden="true"></span><span>${t('zipChecking')}</span>`,'zbusy');
+  await wait(1100);zipBusy=false;
+  if(STEPS[S.i]!=='zip')return;
+  if(S.zip!==z){zipClear();if(/^\d{5}$/.test(S.zip)||isTest(S.zip))zipRun(false);return} /* changed while checking: check the new one */
+  S.zipAck=z;S.zipSt=isTest(z)||LA_ZIPS.has(z)?'in':'out';save();
+  if(S.zipSt==='in'){ /* a visible "yes": green tick + message, then the next step slides in */
+    zipBusy=true;zipStat(`<span class="zok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>${t('zipOk')}</span>`,'zgood');
+    $('#zip')?.closest('.f')?.classList.add('zokf');live(t('zipOk'));
+    await wait(1100);zipBusy=false;if(STEPS[S.i]==='zip'&&S.zip===z)go(S.i+1);return}
+  zipStat(`<p class="zerr">${t('zipOutH')}</p><p class="zs">${t('zipOutS')}</p>`,'zbad zout');live(t('zipOutH')+' '+t('zipOutS'));
+}
 async function next(){
   if(busy)return;
-  const id=STEPS[S.i],list=validate(id);
+  const id=STEPS[S.i];
+  if(id==='zip'&&!(S.zipSt==='in'&&S.zipAck===S.zip)){zipRun(true);return}
+  const list=validate(id);
   if(list.length){showErrors(list);return}
   errs=[];
-  if(id==='zip'&&S.zipAck!==S.zip){
-    busy=true;busyBtn(t('checking'));await wait(700);busy=false;
-    S.zipSt=S.zip[0]==='9'||isTest(S.zip)?'in':'out';S.zipAck=S.zip;
-    if(S.zipSt==='out'){render(0);live(t('zipOut'));return}
-  }
-  if(id==='contact')return submit();
+  if(id==='zip'&&!(S.zipSt==='in'&&S.zipAck===S.zip))return;
+  if(id==='contact')return sendLead();
+  if(id==='when')return finish();
   if(id==='details'&&(S.dp||0)<detPages().length-1){S.dp=(S.dp||0)+1;errs=[];render(1);$('#main').scrollTop=0;$('#sh')?.focus({preventScroll:true});save();return}
   go(S.i+1);
 }
-async function submit(){
-  busy=true;busyBtn(t('sending'));await wait(1400);
+/* the lead is sent when the contact form is submitted; contact by + best time update it afterwards */
+async function sendLead(){
+  busy=true;busyBtn(t('sending'));await wait(1200);busy=false;
   const now=new Date(),pad=x=>String(x).padStart(2,'0');
   const leadId=`LD-${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}-${Math.floor(1000+Math.random()*9000)}`;
-  S.after='thanks';S.done={leadId,ts:now.getTime(),status:S.zipSt==='out'?'Outside service area: review':'New',record:Object.fromEntries(rows(en)),tcpa:{text:T.en.tcpa.replace(/<[^>]+>/g,''),shownLanguage:S.lang,agreedAt:now.toISOString()},language:S.lang};
-  console.info('Simulated lead (not sent):',S.done);
+  S.sent={leadId,ts:now.getTime(),status:S.zipSt==='out'?'Outside service area: review':'New',record:Object.fromEntries(rows(en)),tcpa:null /* no consent text is shown on the form at the moment */,language:S.lang};
+  console.info('Simulated lead (not sent):',S.sent);
+  go(S.i+1);
+}
+let lastPick=null;
+async function finish(){
+  busy=true;
+  S.sent.record=Object.fromEntries(rows(en));console.info('Simulated lead update (not sent):',S.sent.record);
+  S.after='thanks';S.done=S.sent;
   errs=[];
-  const b=$('#cont');
+  const b=lastPick&&document.body.contains(lastPick)?lastPick:$('#cont');lastPick=null;
   if(!b||!b.animate){busy=false;render(1);$('#sh')?.focus({preventScroll:true});return}
-  const r=b.getBoundingClientRect(),d=r.height,from=getComputedStyle(b).backgroundColor,GREEN='#1d6b3c';
+  const r=b.getBoundingClientRect(),d=r.height,from=b.id==='cont'?getComputedStyle(b).backgroundColor:'#1f4e79',GREEN='#1d6b3c';
   const fx=document.createElement('div');fx.className='okfly';fx.setAttribute('aria-hidden','true');fx.innerHTML=CHECK;
   Object.assign(fx.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:d+'px',backgroundColor:from});
   document.body.append(fx);b.style.visibility='hidden';
@@ -832,12 +971,12 @@ async function submit(){
   fx.querySelector('svg').animate([{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1)'}],{duration:320,delay:300,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'both'});
   await m1.finished;await wait(260);
   render(0);$('#main').scrollTop=0;
-  const mk=$('.okmark'),txt=[$('#sh'),...document.querySelectorAll('.done .sub,.done .ba,.done .agent,.done .callcta')].filter(Boolean);
+  const mk=$('.okmark'),txt=[$('#sh'),...document.querySelectorAll('.done .sub,.done .nxl,.done .ba,.done .agent,.done .callcta,.done .detlink')].filter(Boolean);
   mk.style.visibility='hidden';txt.forEach(e=>e.style.opacity='0');
   const q=mk.getBoundingClientRect();
   const m2=fx.animate([{...k1,top:r.top+'px',height:d+'px'},{left:q.left+'px',top:q.top+'px',width:q.width+'px',height:q.height+'px',borderRadius:q.width/2+'px',backgroundColor:GREEN}],{duration:620,easing:ease,fill:'forwards'});
   await m2.finished;
-  mk.style.visibility='';fx.remove();
+  mk.style.visibility='';fx.remove();fit();setTimeout(fit,1200);
   txt.forEach((e,i)=>{e.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:420,delay:i*130,easing:'ease-out',fill:'backwards'});e.style.opacity=''});
   busy=false;$('#sh')?.focus({preventScroll:true});
 }
@@ -849,20 +988,33 @@ let byPointer=false;
 document.addEventListener('pointerdown',()=>{byPointer=true},true);
 document.addEventListener('keydown',()=>{byPointer=false},true);
 function autoNext(){if(!byPointer)return;setTimeout(()=>{if(!busy&&!S.done)next()},320)}
+/* tapping an answer that is already chosen (after going Back) also moves on */
+document.addEventListener('click',e=>{const el=e.target;if(!(el instanceof HTMLInputElement)||el.type!=='radio'||!el.checked||!byPointer)return;
+  const n=el.name,cur=n==='type'?S.types[0]:n.startsWith('d_')?S.det[n.slice(2)]:S[n];if(cur!==el.value)return;
+  if(n==='when')lastPick=el.closest('label');if(n==='method'&&S.askEmail)return;
+  if(n.startsWith('d_')&&!pageTypes().every(x=>x!=='other'&&S.det[x]))return;
+  if(n==='time'){if(!busy)next();return}autoNext()},true);
+/* keyboard: Enter on a chosen answer moves on */
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target instanceof HTMLInputElement&&e.target.type==='radio'){e.preventDefault();if(STEPS[S.i]==='when')lastPick=e.target.closest('label');next()}});
 const form=$('#pane');
+/* contact info: the keyboard's Next key goes First -> Last -> Phone -> Email; on Email it sends */
+const NEXTF={first:'last',last:'phone',phone:'email'};
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||STEPS[S.i]!=='contact'||S.done)return;const n=NEXTF[e.target.id];if(!n)return;
+  e.preventDefault();$('#'+n)?.focus()},true);
 form.addEventListener('submit',e=>{e.preventDefault();next()});
 form.addEventListener('change',e=>{
   const el=e.target,n=el.name;if(!n)return;
-  if(n==='type'){if(S.types[0]!==el.value){S.types=[el.value];S.dp=0}clearErr('type');preloadBA();autoNext()}
+  if(n==='type'){if(S.types[0]!==el.value){S.types=[el.value];S.dp=0;S.det=S.det[el.value]?{[el.value]:S.det[el.value]}:{};if(el.value!=='other')S.desc='';S.far=S.i}clearErr('type');preloadBA();autoNext()}
+  else if(n==='when'){S.when=el.value;clearErr('when');lastPick=el.closest('label');autoNext()}
   else if(n.startsWith('d_')){S.det[n.slice(2)]=el.value;clearErr(n);if(pageTypes().every(x=>x!=='other'&&S.det[x]))autoNext()}
-  else if(n==='time'||n==='when'){S[n]=el.value;clearErr(n);if(n==='time')autoNext()}
-  else if(n==='method'){S.method=el.value;errs=errs.filter(x=>x.id!=='method'&&!((x.id==='phone'||x.id==='email')&&!vField(x.id)));render(0)}
+  else if(n==='time'){S.time=el.value;clearErr('time');if(byPointer&&!busy){save();next();return}} /* at once, so the phone keyboard can open on the ZIP step */
+  else if(n==='method'){S.method=el.value;errs=[];S.askEmail=emailMissing();if(S.askEmail){render(0);$('#email')?.focus()}else{render(0);autoNext()}}
   save();
 });
 form.addEventListener('input',e=>{
   const el=e.target,n=el.name;
   if(el.type==='radio'||el.type==='checkbox')return;
-  if(n==='zip'){const raw=el.value,v=TEST&&/^[a-z]+$/i.test(raw)&&'test'.startsWith(raw.toLowerCase())?raw:raw.replace(/\D/g,'').slice(0,5);if(v!==el.value)el.value=v;S.zip=v;const z=$('#sh-h');if(z&&z.classList.contains('warnline')&&S.zipAck!==v){z.classList.remove('warnline');z.dataset.txt=t('q3h');z.innerHTML=`<span>${t('q3h')}</span>`}}
+  if(n==='zip'){const raw=el.value,v=TEST&&/^[a-z]+$/i.test(raw)&&'test'.startsWith(raw.toLowerCase())?raw:raw.replace(/\D/g,'').slice(0,5);if(v!==el.value)el.value=v;S.zip=v;zipClear();if(/^\d{5}$/.test(v)||isTest(v))zipRun(false)}
   else if(n==='phone'){const raw=el.value,v=TEST&&/^[a-z]+$/i.test(raw)&&'test'.startsWith(raw.toLowerCase())?raw:livePhone(raw);if(v!==raw){el.value=v;el.setSelectionRange(v.length,v.length)}S.phone=v}
   else if(n==='email'){const raw=el.value,v=liveEmail(raw);if(v!==raw){const c=Math.max(0,el.selectionStart-(raw.length-v.length));el.value=v;try{el.setSelectionRange(c,c)}catch(_){}}S.email=v}
   else if(['first','last','desc'].includes(n))S[n]=el.value;
@@ -903,11 +1055,11 @@ function intro(){
 function start(data){
   let saved=null;try{saved=JSON.parse(sessionStorage.getItem('lead-six-v1'))}catch(e){}
   S=Object.assign(DEF(),saved||{},data&&data.types?data:{});
-  if(S.done)S=Object.assign(DEF(),{lang:S.lang,size:S.size});
+  if(S.done||S.sent)S=Object.assign(DEF(),{lang:S.lang,size:S.size});
   /* language comes from the ad link: ?lang=es (or utm_lang=es). Default English. */
   const qp=new URLSearchParams(location.search),L=(qp.get('lang')||qp.get('utm_lang')||'').toLowerCase();
   if(L.startsWith('es'))S.lang='es';else if(L.startsWith('en'))S.lang='en';
-  fillTest();if(!S.method)S.method='phone';
+  fillTest();
   S.i=0;S.far=0;busy=false;render(0);
 }
 window.claude?.hot?.snapshot?.(()=>S);
